@@ -165,6 +165,12 @@
       outline: none;
       transition: border-color 0.15s ease;
     }
+    @media (max-width: 640px) {
+      .input-field {
+        font-size: 16px;
+        padding: 0.65rem 0.85rem;
+      }
+    }
     .input-field:focus { border-color: var(--accent); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -204,23 +210,23 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <button onclick="openAddCountdownModal()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Add Family Countdown">
+        <button type="button" onclick="openAddCountdownModal()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Add Family Countdown">
           <i data-lucide="plus" class="w-3.5 h-3.5" style="color:var(--accent-2);"></i>
           <span class="hidden sm:inline">Add Countdown</span>
         </button>
-        <button onclick="openSuggestionsModal('tasks')" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Tailored Suggestions for the Graves Family">
+        <button type="button" onclick="openSuggestionsModal('tasks')" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Tailored Suggestions for the Graves Family">
           <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color:var(--accent);"></i>
           <span class="hidden sm:inline">Family Ideas</span>
         </button>
-        <button onclick="syncAllDataSources(true)" id="sync-btn" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Sync Google Calendar, Outlook, Gmail & Drive">
+        <button type="button" onclick="syncAllDataSources(true)" id="sync-btn" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Sync Google Calendar, Outlook, Gmail & Drive">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Sync</span>
         </button>
-        <button onclick="toggleWallMode()" id="wall-mode-btn" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Toggle Kitchen Wall Mode">
+        <button type="button" onclick="toggleWallMode()" id="wall-mode-btn" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Toggle Kitchen Wall Mode">
           <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
           <span class="hidden lg:inline">Wall Mode</span>
         </button>
-        <button onclick="openSettingsModal('sync')" class="btn-primary px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer">
+        <button type="button" onclick="openSettingsModal('sync')" class="btn-primary px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer">
           <i data-lucide="settings" class="w-3.5 h-3.5"></i>
           <span>Settings</span>
         </button>
@@ -247,17 +253,17 @@
   </main>
 
   <!-- MODAL OVERLAY -->
-  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-2 sm:p-4"
        style="background: rgba(10, 15, 29, 0.55); backdrop-filter: blur(4px);"
        onclick="if(event.target === this) closeModal()">
-    <div class="surface-card w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b" style="border-color:var(--border);">
+    <div class="surface-card w-full max-w-xl max-h-[86dvh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b shrink-0" style="border-color:var(--border);">
         <h3 id="modal-title" class="font-heading font-bold text-lg">Modal</h3>
-        <button onclick="closeModal()" class="btn-ghost p-1.5 cursor-pointer" aria-label="Close">
+        <button type="button" onclick="closeModal()" class="btn-ghost p-2 cursor-pointer" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div id="modal-body" class="p-5 overflow-y-auto"></div>
+      <div id="modal-body" class="p-4 sm:p-5 overflow-y-auto" style="-webkit-overflow-scrolling: touch;"></div>
     </div>
   </div>
 
@@ -340,6 +346,24 @@
       };
     }
 
+    function normalizeMeals(mealsArr) {
+      const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const list = Array.isArray(mealsArr) ? mealsArr : [];
+      return dayLabels.map((label, idx) => {
+        const found = list.find(x => x && Number(x.dayIndex) === idx)
+          || list.find(x => x && String(x.dayLabel || x.day || '').slice(0, 3).toLowerCase() === label.toLowerCase())
+          || list[idx]
+          || {};
+        return {
+          dayIndex: idx,
+          dayLabel: label,
+          dish: typeof found.dish === 'string' ? found.dish : (typeof found.meal === 'string' ? found.meal : ''),
+          cookId: found.cookId || null,
+          isTakeout: !!found.isTakeout
+        };
+      });
+    }
+
     let state = loadState();
     let pushDebounceTimer = null;
 
@@ -369,7 +393,7 @@
           if (!Array.isArray(merged[k])) merged[k] = defaults[k];
         });
         if (!merged.members.length) merged.members = defaults.members;
-        if (merged.meals.length !== 7) merged.meals = defaults.meals;
+        merged.meals = normalizeMeals(merged.meals);
         if (!merged.aiSuggestionsCache || typeof merged.aiSuggestionsCache !== 'object') {
           merged.aiSuggestionsCache = {};
         }
@@ -632,7 +656,7 @@
           redemptions: state.redemptions,
           wishlist: state.wishlist,
           trips: state.trips,
-          meals: state.meals,
+          meals: normalizeMeals(state.meals),
           fridgeNotes: state.fridgeNotes,
           groceries: state.groceries,
           countdowns: state.countdowns,
@@ -679,6 +703,7 @@
             if (Array.isArray(remote[k])) state[k] = remote[k];
           });
           if (Array.isArray(remote.tasks)) state.tasks = remote.tasks;
+          state.meals = normalizeMeals(state.meals);
         }
 
         // 2) Replace synced Google Calendar + Outlook events while keeping manually added local events
@@ -767,7 +792,7 @@
       nav.innerHTML = NAV_ITEMS.map(t => {
         const active = state.ui.activeTab === t.id;
         return `
-          <button onclick="setActiveTab('${t.id}')"
+          <button type="button" onclick="setActiveTab('${t.id}')"
                   class="px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition ${active ? 'btn-primary' : 'btn-ghost'}">
             <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
             <span>${t.label}</span>
@@ -828,7 +853,7 @@
               </div>
             </div>
             <div class="mt-2.5 pt-2 border-t flex items-center justify-between gap-1" style="border-color:var(--border);">
-              <button onclick="cycleMemberStatus(event, '${m.id}')"
+              <button type="button" onclick="cycleMemberStatus(event, '${m.id}')"
                       class="px-2 py-0.5 rounded-full text-[11px] font-semibold truncate cursor-pointer"
                       style="${statusStyle}" title="Tap to switch Home / College / Traveling">
                 ${statusIcon} ${esc(m.locationLabel)}
@@ -859,7 +884,7 @@
               <div class="font-bold">${esc(cd.title)}</div>
               <div class="font-mono-num text-[11px]" style="color:var(--accent);">${label} · ${formatShortDate(cd.date)}</div>
             </div>
-            <button onclick="deleteCountdown('${cd.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:opacity-100 hover:text-red-500 cursor-pointer" title="Remove countdown">✕</button>
+            <button type="button" onclick="deleteCountdown('${cd.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:opacity-100 hover:text-red-500 cursor-pointer" title="Remove countdown">✕</button>
           </div>`;
       }).join('');
 
@@ -908,7 +933,6 @@
         .sort((a, b) => (a.startTime || '00:00').localeCompare(b.startTime || '00:00'));
 
       const upcomingCount = state.events.filter(ev => ev.date > todayIso).length;
-      const isList = state.ui.scheduleView === 'list';
 
       const rowsHtml = todayEvents.length ? todayEvents.map(ev => {
         const isOutlook = ev.source === 'outlook' || ev.privacyMasked;
@@ -937,7 +961,7 @@
               </div>
               <div class="flex items-center -space-x-1.5 shrink-0">
                 ${avatars}
-                ${ev.source === 'manual' ? `<button onclick="deleteEvent('${ev.id}')" class="btn-ghost p-1 ml-2 text-xs opacity-50 hover:text-red-500 cursor-pointer" title="Delete event">✕</button>` : ''}
+                ${ev.source === 'manual' ? `<button type="button" onclick="deleteEvent('${ev.id}')" class="btn-ghost p-1 ml-2 text-xs opacity-50 hover:text-red-500 cursor-pointer" title="Delete event">✕</button>` : ''}
               </div>
             </div>
           </div>`;
@@ -964,7 +988,7 @@
               <p class="text-xs" style="color:var(--text-muted);">${statusSub}</p>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="openAddEventModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="openAddEventModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Event</span>
               </button>
             </div>
@@ -1002,12 +1026,12 @@
                     <div class="font-bold text-sm truncate">${esc(em.subject)}</div>
                     <div class="text-[11px]" style="color:var(--text-muted);">From ${esc(em.sender)}</div>
                   </div>
-                  <button onclick="dismissFlaggedEmail('${esc(em.id)}')" class="btn-ghost p-1 text-xs opacity-60 hover:text-red-500 cursor-pointer" title="Dismiss">✕</button>
+                  <button type="button" onclick="dismissFlaggedEmail('${esc(em.id)}')" class="btn-ghost p-1 text-xs opacity-60 hover:text-red-500 cursor-pointer" title="Dismiss">✕</button>
                 </div>
                 <p class="text-xs line-clamp-2" style="color:var(--text-secondary);">${esc(em.snippet)}</p>
                 <div class="flex items-center gap-2 pt-1">
-                  <button onclick="approveEmailAsTask('${esc(em.id)}')" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">+ Add as Task</button>
-                  <button onclick="approveEmailAsEvent('${esc(em.id)}')" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">+ Add to Schedule</button>
+                  <button type="button" onclick="approveEmailAsTask('${esc(em.id)}')" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">+ Add as Task</button>
+                  <button type="button" onclick="approveEmailAsEvent('${esc(em.id)}')" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">+ Add to Schedule</button>
                 </div>
               </div>
             `).join('')}
@@ -1063,12 +1087,11 @@
       const visible = state.tasks.filter(t => isAssignedToMember(t, sel));
       const rowsHtml = visible.length ? visible.map(t => {
         const assignedIds = getAssignedIds(t);
-        const isOpen = assignedIds.length === 0 || t.openToClaim;
         const canSkip = !t.done && assignedIds.some(id => (getMember(id)?.skipPasses || 0) > 0);
         return `
           <div class="py-2.5 flex items-start justify-between gap-2.5">
             <div class="flex items-start gap-2.5 min-w-0 flex-1">
-              <button onclick="toggleTaskDone('${t.id}')"
+              <button type="button" onclick="toggleTaskDone('${t.id}')"
                       class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 cursor-pointer transition"
                       style="border-color:${t.done ? 'var(--accent)' : 'var(--border)'}; background:${t.done ? 'var(--accent)' : 'transparent'}; color:#fff;">
                 ${t.done ? '✓' : ''}
@@ -1083,9 +1106,9 @@
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              ${canSkip ? `<button onclick="useSkipPassOnTask('${t.id}')" class="btn-secondary px-2 py-1 text-[11px] cursor-pointer" title="Use 1 Skip Pass to make Open to Claim">🎟 Skip</button>` : ''}
-              <button onclick="openSwapTaskModal('${t.id}')" class="btn-ghost p-1 text-xs cursor-pointer" title="Edit assignees">⇄</button>
-              <button onclick="deleteTask('${t.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer" title="Delete task">✕</button>
+              ${canSkip ? `<button type="button" onclick="useSkipPassOnTask('${t.id}')" class="btn-secondary px-2 py-1 text-[11px] cursor-pointer" title="Use 1 Skip Pass to make Open to Claim">🎟 Skip</button>` : ''}
+              <button type="button" onclick="openSwapTaskModal('${t.id}')" class="btn-ghost p-1 text-xs cursor-pointer" title="Edit assignees">⇄</button>
+              <button type="button" onclick="deleteTask('${t.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer" title="Delete task">✕</button>
             </div>
           </div>`;
       }).join('') : `
@@ -1105,10 +1128,10 @@
               <p class="text-xs" style="color:var(--text-muted);">Assign one or multiple people, claim open chores, or tap ⇄ to edit</p>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="openSuggestionsModal('tasks')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer" title="Browse tailored task suggestions">
+              <button type="button" onclick="openSuggestionsModal('tasks')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer" title="Browse tailored task suggestions">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color:var(--accent);"></i><span>Suggest</span>
               </button>
-              <button onclick="openAddTaskModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="openAddTaskModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add Task</span>
               </button>
             </div>
@@ -1176,9 +1199,9 @@
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button onclick="completeRecurringTask('${r.id}')" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer" title="Check off & advance due date">✓ Done</button>
-              <button onclick="openSwapRoutineModal('${r.id}')" class="btn-ghost p-1 text-xs cursor-pointer" title="Edit assignees">⇄</button>
-              <button onclick="deleteRecurringTask('${r.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer" title="Delete routine">✕</button>
+              <button type="button" onclick="completeRecurringTask('${r.id}')" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer" title="Check off & advance due date">✓ Done</button>
+              <button type="button" onclick="openSwapRoutineModal('${r.id}')" class="btn-ghost p-1 text-xs cursor-pointer" title="Edit assignees">⇄</button>
+              <button type="button" onclick="deleteRecurringTask('${r.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer" title="Delete routine">✕</button>
             </div>
           </div>`;
       }).join('') : `
@@ -1198,10 +1221,10 @@
               <p class="text-xs" style="color:var(--text-muted);">Daily to Yearly — auto-advances due date on check-off</p>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="openSuggestionsModal('routines')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer" title="Browse tailored routine suggestions">
+              <button type="button" onclick="openSuggestionsModal('routines')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer" title="Browse tailored routine suggestions">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color:var(--accent);"></i><span>Suggest</span>
               </button>
-              <button onclick="openAddRoutineModal()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="openAddRoutineModal()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Routine</span>
               </button>
             </div>
@@ -1244,13 +1267,13 @@
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            ${!sp.claimedBy ? `<button onclick="claimSpark('${sp.id}')" class="btn-primary px-2.5 py-1 text-xs cursor-pointer">Claim</button>` : ''}
-            <button onclick="deleteSpark('${sp.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
+            ${!sp.claimedBy ? `<button type="button" onclick="claimSpark('${sp.id}')" class="btn-primary px-2.5 py-1 text-xs cursor-pointer">Claim</button>` : ''}
+            <button type="button" onclick="deleteSpark('${sp.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
           </div>
         </div>
       `).join('') : `
         <div class="surface-subtle p-4 text-center text-xs" style="color:var(--text-muted);">
-          No bonus sparks yet — tap <strong>Suggest</strong> to pick tailored family sparks!
+          No bonus sparks yet — tap <strong>Suggest</strong> for local Durham events &amp; family sparks!
         </div>`;
 
       return `
@@ -1261,13 +1284,13 @@
                 <i data-lucide="sparkles" class="w-5 h-5" style="color:var(--accent-2);"></i>
                 <span>Daily Bonus Sparks</span>
               </h2>
-              <p class="text-xs" style="color:var(--text-muted);">Quick mood boosters &amp; connection prompts for bonus points</p>
+              <p class="text-xs" style="color:var(--text-muted);">Local Durham/Triangle events, mini-outings &amp; mood boosters</p>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="openSuggestionsModal('sparks')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="openSuggestionsModal('sparks')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color:var(--accent);"></i><span>Suggest</span>
               </button>
-              <button onclick="openAddSparkModal()" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="openAddSparkModal()" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add</span>
               </button>
             </div>
@@ -1294,6 +1317,8 @@
 
     function buildMealsCard() {
       const todayDow = new Date().getDay();
+      const meals = normalizeMeals(state.meals);
+      state.meals = meals;
       return `
         <div class="surface-card p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -1302,22 +1327,22 @@
                 <i data-lucide="utensils" class="w-5 h-5" style="color:var(--accent);"></i>
                 <span>7-Day Dinner Plan</span>
               </h2>
-              <p class="text-xs" style="color:var(--text-muted);">Tap any day to plan dinner or assign a cook</p>
+              <p class="text-xs" style="color:var(--text-muted);">Tap any single day to plan or edit dinner</p>
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
-            ${state.meals.map(m => {
-              const isToday = m.dayIndex === todayDow;
+            ${meals.map((m, idx) => {
+              const isToday = idx === todayDow;
               const cook = m.cookId ? getMember(m.cookId) : null;
               return `
-                <button onclick="openEditMealModal(${m.dayIndex})"
-                        class="surface-subtle p-2.5 text-left flex flex-col justify-between min-h-[82px] cursor-pointer transition hover:border-emerald-500"
+                <button type="button" onclick="openEditMealModal(${idx})"
+                        class="surface-subtle p-3 sm:p-2.5 text-left flex flex-col justify-between min-h-[84px] cursor-pointer transition active:scale-[0.98] hover:border-emerald-500"
                         style="${isToday ? 'border-color:var(--accent); border-width:2px;' : ''}">
                   <div class="flex items-center justify-between w-full">
                     <span class="text-[11px] font-bold uppercase" style="color:${isToday ? 'var(--accent)' : 'var(--text-muted)'};">${m.dayLabel}</span>
-                    ${m.isTakeout ? `<span class="text-[10px]">🥡</span>` : ''}
+                    ${m.isTakeout ? `<span class="text-[10px]">🥡</span>` : `<span class="text-[10px] opacity-40">✎</span>`}
                   </div>
-                  <div class="text-xs font-semibold line-clamp-2 my-1">${m.dish ? esc(m.dish) : '<span style="color:var(--text-muted); font-weight:400;">Plan...</span>'}</div>
+                  <div class="text-xs font-semibold line-clamp-2 my-1">${m.dish ? esc(m.dish) : '<span style="color:var(--text-muted); font-weight:400;">Tap to plan...</span>'}</div>
                   ${cook ? `<span class="text-[10px] font-bold" style="color:${cook.color};">${esc(cook.name)}</span>` : '<span></span>'}
                 </button>`;
             }).join('')}
@@ -1332,7 +1357,7 @@
             <div class="font-medium">${esc(n.text)}</div>
             <div class="text-[10px] mt-0.5" style="color:var(--text-muted);">— ${esc(getMember(n.authorId)?.name || 'Family')}</div>
           </div>
-          <button onclick="deleteFridgeNote('${n.id}')" class="btn-ghost p-0.5 opacity-50 hover:text-red-500 cursor-pointer">✕</button>
+          <button type="button" onclick="deleteFridgeNote('${n.id}')" class="btn-ghost p-0.5 opacity-50 hover:text-red-500 cursor-pointer">✕</button>
         </div>
       `).join('') : `<p class="text-xs" style="color:var(--text-muted);">No fridge notes pinned yet.</p>`;
 
@@ -1342,7 +1367,7 @@
             <h2 class="font-heading font-bold text-lg flex items-center gap-2">
               <i data-lucide="sticky-note" class="w-5 h-5" style="color:var(--accent-2);"></i><span>Fridge Notes</span>
             </h2>
-            <button onclick="openAddFridgeNoteModal()" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">+ Note</button>
+            <button type="button" onclick="openAddFridgeNoteModal()" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">+ Note</button>
           </div>
           <div class="space-y-1.5">${notesHtml}</div>
         </div>`;
@@ -1355,7 +1380,7 @@
             <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleGrocery('${g.id}')" class="rounded accent-emerald-600" />
             <span class="${g.done ? 'line-through opacity-50' : ''} truncate">${esc(g.text)}</span>
           </label>
-          <button onclick="deleteGrocery('${g.id}')" class="btn-ghost p-0.5 opacity-50 hover:text-red-500 cursor-pointer">✕</button>
+          <button type="button" onclick="deleteGrocery('${g.id}')" class="btn-ghost p-0.5 opacity-50 hover:text-red-500 cursor-pointer">✕</button>
         </div>
       `).join('') : `<p class="text-xs" style="color:var(--text-muted);">Grocery list is empty.</p>`;
 
@@ -1365,7 +1390,7 @@
             <h3 class="font-heading font-bold text-base flex items-center gap-1.5">
               <i data-lucide="shopping-cart" class="w-4 h-4" style="color:var(--accent);"></i><span>Groceries</span>
             </h3>
-            ${state.groceries.some(g => g.done) ? `<button onclick="clearDoneGroceries()" class="btn-ghost px-2 py-0.5 text-[11px] cursor-pointer">Clear checked</button>` : ''}
+            ${state.groceries.some(g => g.done) ? `<button type="button" onclick="clearDoneGroceries()" class="btn-ghost px-2 py-0.5 text-[11px] cursor-pointer">Clear checked</button>` : ''}
           </div>
           <form onsubmit="submitQuickGrocery(event)" class="flex gap-1.5">
             <input name="item" required placeholder="Add grocery item..." class="input-field py-1.5 text-xs" />
@@ -1446,7 +1471,7 @@
                   ${mRoutines.length ? mRoutines.map(r => `
                     <div class="surface-subtle p-2 text-xs flex items-center justify-between gap-1">
                       <span class="truncate">${esc(r.title)}</span>
-                      <button onclick="completeRecurringTask('${r.id}')" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 cursor-pointer shrink-0">✓</button>
+                      <button type="button" onclick="completeRecurringTask('${r.id}')" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 cursor-pointer shrink-0">✓</button>
                     </div>
                   `).join('') : `<div class="text-xs italic" style="color:var(--text-muted);">None assigned</div>`}
                 </div>
@@ -1497,10 +1522,10 @@
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button onclick="toggleGoalToday('${g.id}')" class="${g.doneToday ? 'btn-secondary' : 'btn-primary'} px-3 py-1 text-xs cursor-pointer">
+                <button type="button" onclick="toggleGoalToday('${g.id}')" class="${g.doneToday ? 'btn-secondary' : 'btn-primary'} px-3 py-1 text-xs cursor-pointer">
                   ${g.doneToday ? '✓ Logged Today' : '+ Log Today'}
                 </button>
-                <button onclick="deleteGoal('${g.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
+                <button type="button" onclick="deleteGoal('${g.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
               </div>
             </div>
             <div class="w-full h-2 rounded-full overflow-hidden" style="background:var(--bg-surface);">
@@ -1520,8 +1545,8 @@
             <div class="text-xs mt-0.5" style="color:var(--text-muted);">${esc(p.description || '')}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="openRedeemPerkModal('${p.id}')" class="btn-primary px-3 py-1.5 text-xs font-mono-num cursor-pointer">${p.cost} pts</button>
-            <button onclick="deletePerk('${p.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
+            <button type="button" onclick="openRedeemPerkModal('${p.id}')" class="btn-primary px-3 py-1.5 text-xs font-mono-num cursor-pointer">${p.cost} pts</button>
+            <button type="button" onclick="deletePerk('${p.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
           </div>
         </div>
       `).join('') : `
@@ -1542,10 +1567,10 @@
                 <p class="text-xs" style="color:var(--text-muted);">Active for all 5 family members (Durham &amp; Charlotte)</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="openSuggestionsModal('goals')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="openSuggestionsModal('goals')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color:var(--accent);"></i><span>Suggest</span>
                 </button>
-                <button onclick="openAddGoalModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="openAddGoalModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>New Goal</span>
                 </button>
               </div>
@@ -1563,10 +1588,10 @@
                 <p class="text-xs" style="color:var(--text-muted);">Redeem points earned from goals, sparks &amp; chores</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="openSuggestionsModal('perks')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="openSuggestionsModal('perks')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color:var(--accent);"></i><span>Suggest</span>
                 </button>
-                <button onclick="openAddPerkModal()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="openAddPerkModal()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add Perk</span>
                 </button>
               </div>
@@ -1636,7 +1661,8 @@
       if (p.type === 'skip_pass') {
         m.skipPasses = (m.skipPasses || 0) + 1;
       } else if (p.type === 'takeout') {
-        const fri = state.meals.find(x => x.dayIndex === 5);
+        state.meals = normalizeMeals(state.meals);
+        const fri = state.meals[5];
         const choice = (e.target.restaurant && e.target.restaurant.value.trim()) || `${m.name}'s Takeout Pick`;
         if (fri) {
           fri.dish = choice;
@@ -1665,10 +1691,10 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="upvoteWishlist('${w.id}')" class="btn-secondary px-3 py-1.5 text-xs font-mono-num cursor-pointer">
+            <button type="button" onclick="upvoteWishlist('${w.id}')" class="btn-secondary px-3 py-1.5 text-xs font-mono-num cursor-pointer">
               ▲ ${(w.votes || []).length}
             </button>
-            <button onclick="deleteWishlist('${w.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
+            <button type="button" onclick="deleteWishlist('${w.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
           </div>
         </div>
       `).join('') : `
@@ -1687,8 +1713,8 @@
                 <div class="text-[11px]" style="color:var(--text-muted);">${esc(dt.sourceNote || '')}</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="acceptDetectedTrip('${esc(dt.id)}')" class="btn-primary px-2.5 py-1 text-xs cursor-pointer">+ Add Trip</button>
-                <button onclick="dismissDetectedTrip('${esc(dt.id)}')" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">Not a Trip</button>
+                <button type="button" onclick="acceptDetectedTrip('${esc(dt.id)}')" class="btn-primary px-2.5 py-1 text-xs cursor-pointer">+ Add Trip</button>
+                <button type="button" onclick="dismissDetectedTrip('${esc(dt.id)}')" class="btn-secondary px-2.5 py-1 text-xs cursor-pointer">Not a Trip</button>
               </div>
             </div>
           `).join('')}
@@ -1704,7 +1730,7 @@
               ${renderAssigneeBadges(tr.travelers, 'Family')}
             </div>
           </div>
-          <button onclick="deleteTrip('${tr.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
+          <button type="button" onclick="deleteTrip('${tr.id}')" class="btn-ghost p-1 text-xs opacity-50 hover:text-red-500 cursor-pointer">✕</button>
         </div>
       `).join('') : `
         <div class="surface-subtle p-6 text-center space-y-2">
@@ -1724,10 +1750,10 @@
                 <p class="text-xs" style="color:var(--text-muted);">Everyone (including Bella in Charlotte!) can add ideas &amp; upvote favorites</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="openSuggestionsModal('outings')" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="openSuggestionsModal('outings')" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color:var(--accent);"></i><span>Suggest Outings</span>
                 </button>
-                <button onclick="openAddWishlistModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="openAddWishlistModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add Idea</span>
                 </button>
               </div>
@@ -1744,7 +1770,7 @@
                 </h2>
                 <p class="text-xs" style="color:var(--text-muted);">Family vacations, Charlotte visits &amp; Chris's work travel</p>
               </div>
-              <button onclick="openAddTripModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="openAddTripModal()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add Trip</span>
               </button>
             </div>
@@ -2240,13 +2266,23 @@
     }
 
     function openEditMealModal(dayIndex) {
-      const m = state.meals.find(x => x.dayIndex === dayIndex);
+      state.meals = normalizeMeals(state.meals);
+      const idx = Number(dayIndex);
+      const m = state.meals[idx];
       if (!m) return;
       openModal(`Plan ${m.dayLabel} Dinner`, `
-        <form onsubmit="submitEditMeal(event, ${dayIndex})" class="space-y-4">
+        <form onsubmit="submitEditMeal(event, ${idx})" class="space-y-4">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-1">
+            ${state.meals.map((day, dIdx) => `
+              <button type="button" onclick="openEditMealModal(${dIdx})"
+                      class="px-2.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer ${dIdx === idx ? 'btn-primary' : 'btn-secondary'}">
+                ${day.dayLabel}
+              </button>
+            `).join('')}
+          </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Dinner / Dish</label>
-            <input name="dish" value="${esc(m.dish || '')}" placeholder="e.g. Taco Tuesday, Grilled Chicken..." class="input-field" />
+            <label class="block text-xs font-bold mb-1">${m.dayLabel} Dinner / Dish</label>
+            <input name="dish" value="${esc(m.dish || '')}" placeholder="e.g. Taco Tuesday, Grilled Chicken..." class="input-field" autocomplete="off" />
           </div>
           <div>
             <label class="block text-xs font-bold mb-1">Cook / Picked By</label>
@@ -2255,17 +2291,22 @@
               ${state.members.map(mem => `<option value="${mem.id}" ${m.cookId === mem.id ? 'selected' : ''}>${esc(mem.name)}</option>`).join('')}
             </select>
           </div>
-          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-            <input type="checkbox" name="isTakeout" ${m.isTakeout ? 'checked' : ''} class="rounded accent-emerald-600" />
+          <label class="flex items-center gap-2.5 py-1 text-sm sm:text-xs font-semibold cursor-pointer">
+            <input type="checkbox" name="isTakeout" ${m.isTakeout ? 'checked' : ''} class="w-4 h-4 rounded accent-emerald-600" />
             <span>🥡 Takeout / Eating Out</span>
           </label>
-          <button type="submit" class="btn-primary w-full py-2.5 text-sm cursor-pointer">Save Dinner</button>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="btn-primary flex-1 py-3 sm:py-2.5 text-sm cursor-pointer">Save ${m.dayLabel}</button>
+            ${m.dish || m.cookId || m.isTakeout ? `<button type="button" onclick="clearMealDay(${idx})" class="btn-secondary px-4 py-3 sm:py-2.5 text-sm cursor-pointer">Clear</button>` : ''}
+          </div>
         </form>`);
     }
 
     function submitEditMeal(e, dayIndex) {
       e.preventDefault();
-      const m = state.meals.find(x => x.dayIndex === dayIndex);
+      state.meals = normalizeMeals(state.meals);
+      const idx = Number(dayIndex);
+      const m = state.meals[idx];
       if (!m) return;
       m.dish = e.target.dish.value.trim();
       m.cookId = e.target.cookId.value || null;
@@ -2273,6 +2314,20 @@
       saveState();
       closeModal();
       renderAll();
+      showToast(`Saved ${m.dayLabel} dinner!`, 'success');
+    }
+
+    function clearMealDay(dayIndex) {
+      state.meals = normalizeMeals(state.meals);
+      const m = state.meals[Number(dayIndex)];
+      if (!m) return;
+      m.dish = '';
+      m.cookId = null;
+      m.isTakeout = false;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`Cleared ${m.dayLabel} dinner.`);
     }
 
     function openAddFridgeNoteModal() {
@@ -2350,7 +2405,7 @@
       const tabBar = `
         <div class="flex items-center gap-1.5 pb-4 mb-4 border-b overflow-x-auto no-scrollbar" style="border-color:var(--border);">
           ${tabs.map(t => `
-            <button onclick="openSettingsModal('${t.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer shrink-0 ${tab === t.id ? 'btn-primary' : 'btn-secondary'}">${t.label}</button>
+            <button type="button" onclick="openSettingsModal('${t.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer shrink-0 ${tab === t.id ? 'btn-primary' : 'btn-secondary'}">${t.label}</button>
           `).join('')}
         </div>`;
 
@@ -2382,7 +2437,7 @@
         content = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${themes.map(th => `
-              <button onclick="setTheme('${th.id}')" class="surface-subtle p-3.5 text-left cursor-pointer transition ${state.settings.theme === th.id ? 'ring-2 ring-emerald-500' : ''}">
+              <button type="button" onclick="setTheme('${th.id}')" class="surface-subtle p-3.5 text-left cursor-pointer transition ${state.settings.theme === th.id ? 'ring-2 ring-emerald-500' : ''}">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="font-bold text-sm">${th.name}</span>
                   <div class="flex gap-1">
@@ -2401,7 +2456,7 @@
                 <div class="font-bold text-sm">Export JSON Backup</div>
                 <div class="text-xs" style="color:var(--text-muted);">Save all themes, goals, chores, points &amp; settings.</div>
               </div>
-              <button onclick="exportJSONBackup()" class="btn-primary px-4 py-2 text-xs cursor-pointer shrink-0">Export JSON</button>
+              <button type="button" onclick="exportJSONBackup()" class="btn-primary px-4 py-2 text-xs cursor-pointer shrink-0">Export JSON</button>
             </div>
             <div class="surface-subtle p-4 flex items-center justify-between gap-3">
               <div>
@@ -2418,7 +2473,7 @@
                 <div class="font-bold text-sm text-red-600">Clear All Sample Data &amp; Start Fresh</div>
                 <div class="text-xs" style="color:var(--text-muted);">Wipes all tasks, routines, goals, perks, outings &amp; notes while keeping your 5 family profiles and live 523holloway@gmail.com sync.</div>
               </div>
-              <button onclick="executeStartFresh()" class="px-4 py-2 text-xs font-bold rounded-full border border-red-500/40 text-red-600 hover:bg-red-500/10 cursor-pointer shrink-0">Start Fresh</button>
+              <button type="button" onclick="executeStartFresh()" class="px-4 py-2 text-xs font-bold rounded-full border border-red-500/40 text-red-600 hover:bg-red-500/10 cursor-pointer shrink-0">Start Fresh</button>
             </div>
           </div>`;
       }
@@ -2488,6 +2543,7 @@
         try {
           const imported = JSON.parse(reader.result);
           state = { ...buildCleanDefaultState(), ...imported };
+          state.meals = normalizeMeals(state.meals);
           saveState(true);
           closeModal();
           renderAll();
@@ -2928,7 +2984,7 @@
         const count = (catalog[c.id] || []).length;
         const active = c.id === category;
         return `
-          <button onclick="openSuggestionsModal('${c.id}')"
+          <button type="button" onclick="openSuggestionsModal('${c.id}')"
                   class="px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition shrink-0 ${active ? 'btn-primary' : 'btn-secondary'}">
             <i data-lucide="${c.icon}" class="w-3.5 h-3.5"></i>
             <span>${c.label}</span>
@@ -2969,10 +3025,10 @@
               ${item.reason ? `<div class="text-[11px] italic" style="color:var(--accent);">💡 ${esc(item.reason)}</div>` : ''}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="acceptSuggestion('${category}', '${esc(item.id)}')" class="btn-primary px-3.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="acceptSuggestion('${category}', '${esc(item.id)}')" class="btn-primary px-3.5 py-1.5 text-xs inline-flex items-center gap-1 cursor-pointer">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Accept</span>
               </button>
-              <button onclick="dismissSuggestion('${category}', '${esc(item.id)}')" class="btn-ghost p-1.5 text-xs opacity-60 hover:text-red-500 cursor-pointer" title="Dismiss suggestion">✕</button>
+              <button type="button" onclick="dismissSuggestion('${category}', '${esc(item.id)}')" class="btn-ghost p-1.5 text-xs opacity-60 hover:text-red-500 cursor-pointer" title="Dismiss suggestion">✕</button>
             </div>
           </div>`;
       }).join('') : `
@@ -2980,7 +3036,7 @@
           <div class="text-sm font-semibold">You've reviewed all current ${esc(category)} suggestions!</div>
           <p class="text-xs" style="color:var(--text-muted);">Generate fresh AI suggestions or restore previously dismissed ideas.</p>
           <div class="flex justify-center gap-2 pt-1">
-            <button onclick="resetDismissedSuggestions('${category}')" class="btn-secondary px-3 py-1.5 text-xs cursor-pointer">Restore Dismissed</button>
+            <button type="button" onclick="resetDismissedSuggestions('${category}')" class="btn-secondary px-3 py-1.5 text-xs cursor-pointer">Restore Dismissed</button>
           </div>
         </div>`;
 
@@ -2992,7 +3048,7 @@
             <span style="color:var(--text-secondary);">
               Tailored for <strong>Durham (${durhamW.temp}°F, ${esc(durhamW.label)})</strong> · ${homeCount} at home · Bella ${bella && bella.status === 'college' ? 'at College (Charlotte)' : 'Home for Break'}
             </span>
-            <button onclick="generateAISuggestionsForCategory('${category}')" id="ai-suggest-cat-btn"
+            <button type="button" onclick="generateAISuggestionsForCategory('${category}')" id="ai-suggest-cat-btn"
                     class="btn-secondary px-2.5 py-1 text-xs inline-flex items-center gap-1 cursor-pointer shrink-0">
               <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color:var(--accent);"></i><span>More AI Ideas</span>
             </button>
@@ -3001,7 +3057,7 @@
           ${dismissedCount > 0 ? `
             <div class="flex justify-between items-center pt-2 border-t text-xs" style="border-color:var(--border); color:var(--text-muted);">
               <span>${dismissedCount} dismissed suggestion${dismissedCount === 1 ? '' : 's'} hidden</span>
-              <button onclick="resetDismissedSuggestions('${category}')" class="btn-ghost px-2.5 py-1 text-xs font-semibold cursor-pointer">Restore All</button>
+              <button type="button" onclick="resetDismissedSuggestions('${category}')" class="btn-ghost px-2.5 py-1 text-xs font-semibold cursor-pointer">Restore All</button>
             </div>` : ''}
         </div>`);
     }
