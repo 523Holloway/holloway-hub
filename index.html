@@ -193,6 +193,30 @@
   </style>
 </head>
 <body data-theme="linen">
+  <!-- FAMILY PASSPHRASE LOCK SCREEN (Verified against Apps Script; never hardcoded in HTML) -->
+  <div id="lock-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+       style="background: var(--bg-page);">
+    <div class="surface-card w-full max-w-sm p-6 sm:p-7 text-center space-y-5">
+      <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-white font-heading font-bold text-2xl shadow-sm"
+           style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+        G
+      </div>
+      <div>
+        <h2 class="font-heading font-bold text-xl">Graves Command</h2>
+        <p class="text-xs mt-1" style="color:var(--text-muted);">Enter the family passphrase to unlock your dashboard.</p>
+      </div>
+      <form onsubmit="submitUnlockPassphrase(event)" class="space-y-3 text-left">
+        <div>
+          <input id="unlock-passphrase-input" name="passphrase" type="password" inputmode="numeric" autocomplete="current-password" required
+                 placeholder="Family passphrase" class="input-field text-center tracking-widest font-mono-num text-base" />
+        </div>
+        <div id="unlock-error" class="hidden text-xs font-semibold text-center text-red-600"></div>
+        <button id="unlock-submit-btn" type="submit" class="btn-primary w-full py-2.5 text-sm cursor-pointer">Unlock Dashboard</button>
+      </form>
+      <p class="text-[11px]" style="color:var(--text-muted);">This device stays unlocked after you sign in once.</p>
+    </div>
+  </div>
+
   <!-- TOP HEADER -->
   <header class="sticky-header sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
@@ -225,6 +249,9 @@
         <button type="button" onclick="toggleWallMode()" id="wall-mode-btn" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Toggle Kitchen Wall Mode">
           <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
           <span class="hidden lg:inline">Wall Mode</span>
+        </button>
+        <button type="button" onclick="lockDashboard()" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Lock Dashboard">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
         </button>
         <button type="button" onclick="openSettingsModal('sync')" class="btn-primary px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer">
           <i data-lucide="settings" class="w-3.5 h-3.5"></i>
@@ -278,6 +305,7 @@
        1. CONSTANTS, STORAGE & DEFAULT STATE
        ========================================================================= */
     const STORAGE_KEY = 'holloway_command_center_v5';
+    const PASSPHRASE_KEY = 'graves_family_passphrase_v1';
     const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHIel-SLZpkRbG7ZOXR2NpNh3v7JgMJSoxZMGYpLXL7diMUT1sSIhEgIolOi2AjBMM/exec';
 
     const DEFAULT_MEMBERS = [
@@ -346,6 +374,7 @@
         countdowns: [],
         dismissedSuggestions: [],
         aiSuggestionsCache: {},
+        eventMemberOverrides: {},
         customSongs: [],
         songOverrideIndex: null,
         songEmbedOpen: false
@@ -404,6 +433,9 @@
         if (!merged.liveWeather.charlotte) merged.liveWeather.charlotte = defaults.liveWeather.charlotte;
         if (!merged.aiSuggestionsCache || typeof merged.aiSuggestionsCache !== 'object') {
           merged.aiSuggestionsCache = {};
+        }
+        if (!merged.eventMemberOverrides || typeof merged.eventMemberOverrides !== 'object') {
+          merged.eventMemberOverrides = {};
         }
         return merged;
       } catch (err) {
@@ -568,7 +600,7 @@
       return Math.round((done / total) * 100);
     }
 
-    function renderMemberCheckboxes(selectedIds = []) {
+    function renderMemberCheckboxes(selectedIds = [], hintHtml = 'Check one or more people, or leave all unchecked for <strong>Open to Claim</strong>.') {
       const sel = new Set(Array.isArray(selectedIds) ? selectedIds : (selectedIds ? [selectedIds] : []));
       return `
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -581,7 +613,7 @@
             </label>
           `).join('')}
         </div>
-        <p class="text-[11px] mt-1" style="color:var(--text-muted);">Check one or more people, or leave all unchecked for <strong>Open to Claim</strong>.</p>
+        <p class="text-[11px] mt-1" style="color:var(--text-muted);">${hintHtml}</p>
       `;
     }
 
@@ -643,11 +675,106 @@
     /* =========================================================================
        4. GOOGLE APPS SCRIPT TWO-WAY SYNC (Calendar, Outlook, Gmail, Drive)
        ========================================================================= */
+    function getSavedPassphrase() {
+      try { return (localStorage.getItem(PASSPHRASE_KEY) || '').trim(); } catch (e) { return ''; }
+    }
+
+    function savePassphrase(secret) {
+      try { localStorage.setItem(PASSPHRASE_KEY, String(secret || '').trim()); } catch (e) {}
+    }
+
+    function clearSavedPassphrase() {
+      try { localStorage.removeItem(PASSPHRASE_KEY); } catch (e) {}
+    }
+
+    function showLockScreen(errorMsg = '') {
+      const screen = document.getElementById('lock-screen');
+      const errEl = document.getElementById('unlock-error');
+      const input = document.getElementById('unlock-passphrase-input');
+      if (screen) {
+        screen.classList.remove('hidden');
+        screen.classList.add('flex');
+      }
+      if (errEl) {
+        if (errorMsg) {
+          errEl.textContent = errorMsg;
+          errEl.classList.remove('hidden');
+        } else {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
+      if (input) {
+        input.value = '';
+        setTimeout(() => input.focus(), 60);
+      }
+    }
+
+    function hideLockScreen() {
+      const screen = document.getElementById('lock-screen');
+      if (screen) {
+        screen.classList.add('hidden');
+        screen.classList.remove('flex');
+      }
+    }
+
+    function lockDashboard() {
+      clearSavedPassphrase();
+      showLockScreen();
+      showToast('Dashboard locked.', 'info');
+    }
+
+    async function submitUnlockPassphrase(e) {
+      e.preventDefault();
+      const input = document.getElementById('unlock-passphrase-input');
+      const btn = document.getElementById('unlock-submit-btn');
+      const errEl = document.getElementById('unlock-error');
+      const entered = (input ? input.value : '').trim();
+      if (!entered) return;
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Checking...'; }
+      if (errEl) errEl.classList.add('hidden');
+
+      try {
+        const url = (state.settings.appsScriptUrl || '').trim();
+        if (!url) {
+          savePassphrase(entered);
+          hideLockScreen();
+          renderAll();
+          return;
+        }
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}secret=${encodeURIComponent(entered)}`, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        if (payload && payload.unauthorized) {
+          showLockScreen('Incorrect passphrase. Please try again.');
+          return;
+        }
+        if (!payload || payload.ok === false) {
+          throw new Error(payload && payload.error ? payload.error : 'Unable to verify passphrase');
+        }
+        savePassphrase(entered);
+        hideLockScreen();
+        renderAll();
+        updateHeaderClock();
+        fetchLiveWeather();
+        syncAllDataSources(false);
+        showToast('Welcome to Graves Command!', 'success');
+      } catch (err) {
+        showLockScreen(`Could not verify passphrase (${err.message}). Make sure your updated Apps Script is deployed.`);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Unlock Dashboard'; }
+      }
+    }
+
     async function pushStateToDrive() {
       const url = (state.settings.appsScriptUrl || '').trim();
-      if (!url) return false;
+      const secret = getSavedPassphrase();
+      if (!url || !secret) return false;
       const payload = {
         action: 'syncState',
+        secret,
         state: {
           members: state.members,
           tasks: state.tasks,
@@ -666,6 +793,7 @@
           dismissedEmailIds: state.dismissedEmailIds,
           dismissedTripPatterns: state.dismissedTripPatterns,
           dismissedSuggestions: state.dismissedSuggestions,
+          eventMemberOverrides: state.eventMemberOverrides,
           customSongs: state.customSongs
         }
       };
@@ -683,12 +811,23 @@
         if (showFeedback) showToast('Add your Apps Script URL in Settings → Sync first.', 'warning');
         return;
       }
+      const secret = getSavedPassphrase();
+      if (!secret) {
+        showLockScreen();
+        return;
+      }
       const btn = document.getElementById('sync-btn');
       if (btn) btn.disabled = true;
       try {
-        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}secret=${encodeURIComponent(secret)}`, { method: 'GET', cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const payload = await res.json();
+        if (payload && payload.unauthorized) {
+          clearSavedPassphrase();
+          showLockScreen('Passphrase required to sync family data.');
+          return;
+        }
         if (!payload || payload.ok === false) {
           throw new Error(payload && payload.error ? payload.error : 'Apps Script returned an error');
         }
@@ -705,11 +844,14 @@
             if (Array.isArray(remote[k])) state[k] = remote[k];
           });
           if (Array.isArray(remote.tasks)) state.tasks = remote.tasks;
+          if (remote.eventMemberOverrides && typeof remote.eventMemberOverrides === 'object') {
+            state.eventMemberOverrides = { ...remote.eventMemberOverrides, ...(state.eventMemberOverrides || {}) };
+          }
           state.meals = normalizeMeals(state.meals);
         }
 
         const manualEvents = state.events.filter(ev => ev.source === 'manual');
-        const liveEvents = Array.isArray(payload.events) ? payload.events : [];
+        const liveEvents = applyEventMemberOverrides(Array.isArray(payload.events) ? payload.events : []);
         state.events = [...liveEvents, ...manualEvents];
 
         if (Array.isArray(payload.flaggedEmails)) {
@@ -1033,7 +1175,12 @@
                 ${ev.location && ev.location !== 'Masked' ? `<div class="text-[11px] mt-0.5" style="color:var(--text-muted);">📍 ${esc(ev.location)}</div>` : ''}
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                ${memberBadges}
+                <button type="button" onclick="openEditEventMembersModal('${esc(ev.id)}')"
+                        class="btn-ghost px-1.5 py-1 inline-flex items-center gap-1 cursor-pointer"
+                        title="Change who this event includes">
+                  ${memberBadges || `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style="background:var(--bg-surface); color:var(--text-muted);">All</span>`}
+                  <span class="text-[11px] opacity-60">⇄</span>
+                </button>
                 ${ev.source === 'manual' ? `<button type="button" onclick="deleteEvent('${ev.id}')" class="btn-ghost p-1 cursor-pointer" title="Delete event"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ''}
               </div>
             </div>`;
@@ -1060,7 +1207,12 @@
                       ${isMasked ? `<i data-lucide="shield-check" class="w-3 h-3 shrink-0 opacity-60" title="Privacy Masked"></i>` : ''}
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
-                      ${memberDots}
+                      <button type="button" onclick="openEditEventMembersModal('${esc(ev.id)}')"
+                              class="btn-ghost px-1.5 py-0.5 inline-flex items-center gap-1 cursor-pointer"
+                              title="Change who this event includes">
+                        ${memberDots || `<span class="text-[9px] font-semibold" style="color:var(--text-muted);">All</span>`}
+                        <span class="text-[10px] opacity-50">⇄</span>
+                      </button>
                       ${ev.source === 'manual' ? `<button type="button" onclick="deleteEvent('${ev.id}')" class="btn-ghost p-0.5 cursor-pointer" title="Delete event"><i data-lucide="x" class="w-3 h-3"></i></button>` : ''}
                     </div>
                   </div>`;
@@ -1166,11 +1318,74 @@
       renderAll();
     }
 
-    function dismissFlaggedEmail(id) {
-      state.flaggedEmails = state.flaggedEmails.filter(em => em.id !== id);
-      if (!state.dismissedEmailIds.includes(id)) state.dismissedEmailIds.push(id);
+    function getEventOverrideKey(ev) {
+      if (!ev) return '';
+      return `${ev.source || 'ev'}|${ev.date || ''}|${ev.startTime || ''}|${(ev.title || '').toLowerCase().trim()}`;
+    }
+
+    function applyEventMemberOverrides(eventsList) {
+      const overrides = state.eventMemberOverrides || {};
+      return (eventsList || []).map(ev => {
+        const key = getEventOverrideKey(ev);
+        if (Array.isArray(overrides[key])) {
+          return { ...ev, memberIds: overrides[key] };
+        }
+        if (ev.id && Array.isArray(overrides[ev.id])) {
+          return { ...ev, memberIds: overrides[ev.id] };
+        }
+        return ev;
+      });
+    }
+
+    function openEditEventMembersModal(eventId) {
+      const ev = state.events.find(x => x.id === eventId);
+      if (!ev) return;
+      const key = getEventOverrideKey(ev);
+      const hasOverride = ev.source !== 'manual' && state.eventMemberOverrides && Array.isArray(state.eventMemberOverrides[key]);
+      openModal('Who Is Included?', `
+        <form onsubmit="submitEditEventMembers(event, '${esc(ev.id)}')" class="space-y-4">
+          <div class="surface-subtle p-3">
+            <div class="text-sm font-bold leading-snug">${esc(ev.title)}</div>
+            <div class="text-[11px] font-mono-num mt-0.5" style="color:var(--text-muted);">
+              ${esc(formatShortDate(ev.date))}${ev.startTime ? ` · ${esc(formatTime12h(ev.startTime))}` : ''}
+            </div>
+          </div>
+          ${renderMemberCheckboxes(ev.memberIds || [], 'Check everyone included in this event, or leave all unchecked for <strong>Everyone / All Family</strong>.')}
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="btn-primary flex-1 py-2.5 text-sm cursor-pointer">Save People</button>
+            ${hasOverride ? `<button type="button" onclick="resetEventMembersOverride('${esc(ev.id)}')" class="btn-secondary px-3.5 py-2.5 text-xs cursor-pointer" title="Revert back to automatic calendar detection">Reset Auto</button>` : ''}
+          </div>
+        </form>`);
+    }
+
+    function submitEditEventMembers(e, eventId) {
+      e.preventDefault();
+      const ev = state.events.find(x => x.id === eventId);
+      if (!ev) return;
+      const memberIds = Array.from(e.target.querySelectorAll('input[name="assignedTo"]:checked')).map(i => i.value);
+      ev.memberIds = memberIds;
+      if (ev.source !== 'manual') {
+        if (!state.eventMemberOverrides || typeof state.eventMemberOverrides !== 'object') {
+          state.eventMemberOverrides = {};
+        }
+        state.eventMemberOverrides[getEventOverrideKey(ev)] = memberIds;
+      }
       saveState();
+      closeModal();
       renderAll();
+      const names = memberIds.length ? memberIds.map(id => getMember(id)?.name).filter(Boolean).join(', ') : 'Everyone';
+      showToast(`Updated "${ev.title}" → ${names}`, 'success');
+    }
+
+    function resetEventMembersOverride(eventId) {
+      const ev = state.events.find(x => x.id === eventId);
+      if (ev && state.eventMemberOverrides) {
+        delete state.eventMemberOverrides[getEventOverrideKey(ev)];
+        delete state.eventMemberOverrides[ev.id];
+      }
+      saveState();
+      closeModal();
+      syncAllDataSources(true, true);
     }
 
     function promoteEmailToTask(id) {
@@ -2998,7 +3213,8 @@
       'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
       'square': '<rect width="14" height="14" x="5" y="5" rx="2"/>',
       'shuffle': '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>',
-      'external-link': '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'
+      'external-link': '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+      'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
     };
 
     function renderLucideIcons() {
@@ -3047,6 +3263,11 @@
 
     function initDashboard() {
       try {
+        document.body.setAttribute('data-theme', state.settings.theme || 'linen');
+        if (!getSavedPassphrase()) {
+          showLockScreen();
+          return;
+        }
         renderAll();
         updateHeaderClock();
         setInterval(updateHeaderClock, 30000);
