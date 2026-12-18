@@ -7,75 +7,150 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
-       DESIGN TOKENS & THEMES
+       CANVA-INSPIRED EDITORIAL THEMES, PATTERNS & TEXTURES
        ========================================================================= */
     :root, [data-theme="linen"] {
-      --bg-page: #f6f3ec;
-      --bg-surface: #fffdf9;
-      --bg-subtle: #f1ece1;
-      --bg-header: rgba(255, 253, 249, 0.88);
-      --text-primary: #1f2421;
-      --text-secondary: #4a524c;
-      --text-muted: #6f7771;
-      --border: #e4ddd0;
-      --accent: #3d6b59;
-      --accent-2: #b8623d;
-      --accent-text: #ffffff;
-      --shadow-card: 0 4px 20px -4px rgba(31, 36, 33, 0.06), 0 1px 3px rgba(31, 36, 33, 0.04);
+      --bg-page: #1c2627;
+      --bg-pattern:
+        radial-gradient(circle at 16% 14%, rgba(164, 206, 202, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 84% 20%, rgba(102, 152, 148, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(220, 234, 232, 0.14) 0%, transparent 50%);
+      --bg-pattern-size: 100% 100%, 100% 100%, 100% 100%;
+      --bg-surface: rgba(244, 248, 247, 0.74);
+      --bg-subtle: rgba(227, 236, 235, 0.56);
+      --bg-header: rgba(241, 246, 245, 0.80);
+      --text-primary: #142122;
+      --text-secondary: #395052;
+      --text-muted: #5d7476;
+      --border: rgba(116, 148, 147, 0.36);
+      --accent: #2f6664;
+      --accent-2: #498480;
+      --accent-text: #f7fbfb;
+      --card-top-bar: linear-gradient(90deg, rgba(47, 102, 100, 0.55), rgba(104, 152, 148, 0.45));
+      --shadow-card: 0 12px 32px -10px rgba(10, 22, 24, 0.24), 0 1px 3px rgba(10, 22, 24, 0.08);
       --font-heading: 'Fraunces', Georgia, serif;
       --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
-    [data-theme="midnight"] {
-      --bg-page: #0a0f1d;
-      --bg-surface: #11182b;
-      --bg-subtle: #18223a;
-      --bg-header: rgba(17, 24, 43, 0.88);
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #8ea0bc;
-      --border: #253352;
-      --accent: #38bdf8;
-      --accent-2: #a855f7;
-      --accent-text: #09111f;
-      --shadow-card: 0 8px 28px -6px rgba(0, 0, 0, 0.45);
-      --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+    [data-theme="terracotta"] {
+      --bg-page: #f9efe7;
+      --bg-pattern:
+        radial-gradient(circle at 8% 15%, rgba(217, 119, 87, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 92% 12%, rgba(226, 174, 108, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 75% 88%, rgba(194, 89, 52, 0.12) 0%, transparent 46%),
+        repeating-linear-gradient(135deg, rgba(194, 89, 52, 0.028) 0px, rgba(194, 89, 52, 0.028) 1px, transparent 1px, transparent 18px);
+      --bg-pattern-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      --bg-surface: rgba(255, 251, 247, 0.70);
+      --bg-subtle: rgba(246, 234, 223, 0.54);
+      --bg-header: rgba(253, 246, 240, 0.76);
+      --text-primary: #2e1f18;
+      --text-secondary: #5e4437;
+      --text-muted: #8a6c5c;
+      --border: rgba(212, 174, 148, 0.48);
+      --accent: #b85232;
+      --accent-2: #d4893b;
+      --accent-text: #ffffff;
+      --card-top-bar: linear-gradient(90deg, rgba(184, 82, 50, 0.5), rgba(212, 137, 59, 0.4));
+      --shadow-card: 0 10px 28px -10px rgba(84, 42, 24, 0.11), 0 1px 3px rgba(84, 42, 24, 0.04);
+      --font-heading: 'Playfair Display', Georgia, serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
     [data-theme="coastal"] {
-      --bg-page: #f1f5f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #e8eef5;
-      --bg-header: rgba(255, 255, 255, 0.9);
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --border: #dbe3ee;
-      --accent: #0284c7;
-      --accent-2: #0d9488;
+      --bg-page: #edf4f7;
+      --bg-pattern:
+        radial-gradient(ellipse at 15% 8%, rgba(56, 189, 248, 0.16) 0%, transparent 46%),
+        radial-gradient(ellipse at 85% 22%, rgba(45, 212, 191, 0.15) 0%, transparent 45%),
+        radial-gradient(ellipse at 40% 95%, rgba(226, 203, 174, 0.24) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(14, 116, 144, 0.025) 0px, rgba(14, 116, 144, 0.025) 1px, transparent 1px, transparent 28px);
+      --bg-pattern-size: 100% 100%, 100% 100%, 100% 100%, 100% 28px;
+      --bg-surface: rgba(255, 255, 255, 0.68);
+      --bg-subtle: rgba(235, 244, 248, 0.54);
+      --bg-header: rgba(248, 252, 254, 0.74);
+      --text-primary: #0f2537;
+      --text-secondary: #335066;
+      --text-muted: #5f7a8f;
+      --border: rgba(148, 186, 206, 0.42);
+      --accent: #0c7792;
+      --accent-2: #1f9d8b;
       --accent-text: #ffffff;
-      --shadow-card: 0 4px 18px -4px rgba(15, 23, 42, 0.06);
+      --card-top-bar: linear-gradient(90deg, rgba(12, 119, 146, 0.45), rgba(31, 157, 139, 0.4));
+      --shadow-card: 0 10px 28px -10px rgba(15, 37, 55, 0.09), 0 1px 3px rgba(15, 37, 55, 0.04);
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    [data-theme="golf"] {
+      --bg-page: #edf3ec;
+      --bg-pattern:
+        radial-gradient(circle at 15% 15%, rgba(27, 94, 60, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(197, 154, 56, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(34, 139, 84, 0.12) 0%, transparent 50%);
+      --bg-pattern-size: 100% 100%, 100% 100%, 100% 100%;
+      --bg-surface: rgba(253, 253, 249, 0.70);
+      --bg-subtle: rgba(237, 244, 236, 0.56);
+      --bg-header: rgba(249, 251, 247, 0.76);
+      --text-primary: #14291d;
+      --text-secondary: #355241;
+      --text-muted: #5d7867;
+      --border: rgba(118, 154, 129, 0.44);
+      --accent: #1b6b43;
+      --accent-2: #c59632;
+      --accent-text: #ffffff;
+      --card-top-bar: linear-gradient(90deg, rgba(27, 107, 67, 0.55), rgba(197, 150, 50, 0.45));
+      --shadow-card: 0 10px 28px -10px rgba(18, 45, 29, 0.12), 0 1px 3px rgba(18, 45, 29, 0.05);
+      --font-heading: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    [data-theme="neontech"] {
+      --bg-page: #070914;
+      --bg-pattern:
+        radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(232, 121, 249, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(99, 102, 241, 0.16) 0%, transparent 50%),
+        linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 121, 249, 0.04) 1px, transparent 1px);
+      --bg-pattern-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      --bg-surface: rgba(12, 17, 34, 0.62);
+      --bg-subtle: rgba(20, 28, 54, 0.52);
+      --bg-header: rgba(9, 13, 27, 0.72);
+      --text-primary: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --text-muted: #7dd3fc;
+      --border: rgba(56, 189, 248, 0.34);
+      --accent: #06b6d4;
+      --accent-2: #e879f9;
+      --accent-text: #050814;
+      --card-top-bar: linear-gradient(90deg, rgba(34, 211, 238, 0.85), rgba(232, 121, 249, 0.85));
+      --shadow-card: 0 12px 34px -8px rgba(0, 0, 0, 0.65), 0 0 18px -6px rgba(34, 211, 238, 0.22);
       --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
-    [data-theme="terracotta"] {
-      --bg-page: #fbf5f0;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f4e8de;
-      --bg-header: rgba(255, 255, 255, 0.9);
-      --text-primary: #2d1f18;
-      --text-secondary: #5c4538;
-      --text-muted: #8a6f60;
-      --border: #ead7c8;
-      --accent: #c25934;
-      --accent-2: #d97706;
-      --accent-text: #ffffff;
-      --shadow-card: 0 4px 18px -4px rgba(45, 31, 24, 0.07);
+    [data-theme="midnight"] {
+      --bg-page: #0b1120;
+      --bg-pattern:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 84% 16%, rgba(168, 85, 247, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(234, 179, 8, 0.08) 0%, transparent 48%),
+        radial-gradient(rgba(226, 232, 240, 0.07) 1px, transparent 1px);
+      --bg-pattern-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      --bg-surface: rgba(18, 26, 46, 0.64);
+      --bg-subtle: rgba(28, 39, 66, 0.52);
+      --bg-header: rgba(13, 20, 38, 0.74);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8ea0bc;
+      --border: rgba(71, 96, 138, 0.42);
+      --accent: #38bdf8;
+      --accent-2: #c084fc;
+      --accent-text: #09111f;
+      --card-top-bar: linear-gradient(90deg, rgba(56, 189, 248, 0.55), rgba(192, 132, 252, 0.45));
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
       --font-heading: 'Fraunces', Georgia, serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
@@ -85,10 +160,43 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      background-size: var(--bg-pattern-size);
+      background-attachment: fixed;
       color: var(--text-primary);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+    }
+
+    #theme-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #theme-backdrop .theme-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.03);
+      transition: opacity 0.45s ease;
+    }
+
+    #theme-backdrop .theme-bg-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    header, main {
+      position: relative;
+      z-index: 1;
     }
 
     html.wall-mode {
@@ -108,20 +216,43 @@
       border-width: 1.5px;
     }
 
-    .font-heading { font-family: var(--font-heading); }
+    .font-heading { font-family: var(--font-heading); letter-spacing: -0.01em; }
     .font-mono-num { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     .surface-card {
       background: var(--bg-surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 1.15rem;
+      border-radius: 1.25rem;
       box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    #modal-root .surface-card,
+    #lock-screen .surface-card {
+      background: color-mix(in srgb, var(--bg-page) 86%, var(--bg-surface) 14%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    main .surface-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 1.25rem;
+      right: 1.25rem;
+      height: 2px;
+      border-radius: 9999px;
+      background: var(--card-top-bar);
+      opacity: 0.65;
+      pointer-events: none;
     }
 
     .surface-subtle {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 0.85rem;
+      border-radius: 0.9rem;
     }
 
     .btn-primary {
@@ -193,6 +324,9 @@
   </style>
 </head>
 <body data-theme="linen">
+  <!-- AMBIENT CANVA-STYLE DECORATIVE BACKDROP (Non-interactive, low-opacity vector art) -->
+  <div id="theme-backdrop" aria-hidden="true"></div>
+
   <!-- FAMILY PASSPHRASE LOCK SCREEN (Verified against Apps Script; never hardcoded in HTML) -->
   <div id="lock-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
        style="background: var(--bg-page);">
@@ -246,6 +380,10 @@
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Sync</span>
         </button>
+        <button type="button" onclick="openSettingsModal('appearance')" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Switch Visual Theme">
+          <i data-lucide="palette" class="w-3.5 h-3.5" style="color:var(--accent-2);"></i>
+          <span class="hidden md:inline">Themes</span>
+        </button>
         <button type="button" onclick="toggleWallMode()" id="wall-mode-btn" class="btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5 cursor-pointer" title="Toggle Kitchen Wall Mode">
           <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
           <span class="hidden lg:inline">Wall Mode</span>
@@ -268,9 +406,9 @@
   </header>
 
   <!-- MAIN CONTENT -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5 space-y-3.5">
     <!-- FAMILY MEMBER STRIP -->
-    <section id="family-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></section>
+    <section id="family-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></section>
 
     <!-- COUNTDOWNS STRIP (auto-hides when empty) -->
     <section id="countdowns-strip"></section>
@@ -329,6 +467,7 @@
       return {
         settings: {
           theme: 'linen',
+          bgIntensity: 'balanced',
           wallMode: false,
           appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
           geminiApiKey: '',
@@ -600,6 +739,20 @@
       return Math.round((done / total) * 100);
     }
 
+    function renderMemberAvatar(m, sizeClass = 'w-10 h-10', textClass = 'text-xs') {
+      if (!m) return '';
+      if (m.avatar) {
+        return `
+          <span class="${sizeClass} rounded-full overflow-hidden inline-flex items-center justify-center shrink-0 shadow-sm relative"
+                style="background:${m.color}; border: 2px solid ${m.color};" title="${esc(m.name)}">
+            <img src="${esc(m.avatar)}" alt="${esc(m.name)}" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+            <span class="hidden w-full h-full items-center justify-center text-white font-bold ${textClass}">${esc(m.initials)}</span>
+          </span>`;
+      }
+      return `<span class="${sizeClass} rounded-full inline-flex items-center justify-center text-white font-bold ${textClass} shrink-0 shadow-sm" style="background:${m.color};" title="${esc(m.name)}">${esc(m.initials)}</span>`;
+    }
+
     function renderMemberCheckboxes(selectedIds = [], hintHtml = 'Check one or more people, or leave all unchecked for <strong>Open to Claim</strong>.') {
       const sel = new Set(Array.isArray(selectedIds) ? selectedIds : (selectedIds ? [selectedIds] : []));
       return `
@@ -608,7 +761,7 @@
             <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer text-xs font-semibold transition"
                    style="border-color:var(--border); background:var(--bg-subtle);">
               <input type="checkbox" name="assignedTo" value="${m.id}" ${sel.has(m.id) ? 'checked' : ''} class="rounded accent-emerald-600" />
-              <span class="w-5 h-5 rounded-full text-[10px] font-bold text-white flex items-center justify-center shrink-0" style="background:${m.color};">${m.initials}</span>
+              ${renderMemberAvatar(m, 'w-5 h-5', 'text-[10px]')}
               <span class="truncate">${esc(m.name)}</span>
             </label>
           `).join('')}
@@ -962,47 +1115,58 @@
       el.innerHTML = state.members.map(m => {
         const isSelected = state.ui.selectedMemberId === m.id;
         const pct = getMemberCompletionPct(m.id);
-        const radius = 16;
+        const radius = 13;
         const circ = 2 * Math.PI * radius;
         const dashOffset = circ - (pct / 100) * circ;
-        const statusBg = m.status === 'college' ? 'rgba(37,99,235,0.12)' : 'rgba(22,163,74,0.12)';
-        const statusColor = m.status === 'college' ? '#2563eb' : '#15803d';
+        const statusBg = m.status === 'college'
+          ? 'rgba(37,99,235,0.12)'
+          : (m.status === 'travel' ? 'rgba(217,119,6,0.14)' : 'rgba(22,163,74,0.12)');
+        const statusColor = m.status === 'college'
+          ? '#2563eb'
+          : (m.status === 'travel' ? '#b45309' : '#15803d');
+        const fullLoc = m.locationLabel || (m.status === 'college' ? 'Away at College' : 'At Home (Durham)');
+        const shortLoc = m.status === 'college'
+          ? 'College'
+          : (m.status === 'travel' ? 'Away' : 'Home');
 
         return `
           <div onclick="selectMemberFilter('${m.id}')"
-               class="surface-card p-3.5 cursor-pointer transition hover:-translate-y-0.5"
-               style="border-width:${isSelected ? '2px' : '1px'}; border-color:${isSelected ? m.color : 'var(--border)'};">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-sm"
-                     style="background:${m.color};">
-                  ${esc(m.initials)}
+               class="surface-card px-3 py-2 cursor-pointer transition hover:-translate-y-0.5 flex items-center justify-between gap-2"
+               style="border-width:${isSelected ? '2px' : '1px'}; border-color:${isSelected ? m.color : 'var(--border)'}; border-radius: 1rem;">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <button type="button" onclick="event.stopPropagation(); openEditAvatarModal('${m.id}')"
+                      class="relative group shrink-0 cursor-pointer border-0 bg-transparent p-0 rounded-full"
+                      title="Tap to set or change ${esc(m.name)}'s photo">
+                ${renderMemberAvatar(m, 'w-9 h-9', 'text-[11px]')}
+                <span class="absolute inset-0 rounded-full bg-black/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                </span>
+              </button>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="font-heading font-bold text-sm leading-tight truncate">${esc(m.name)}</span>
+                  <button type="button" onclick="event.stopPropagation(); toggleMemberStatus('${m.id}')"
+                          class="px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 cursor-pointer border-0 leading-none"
+                          style="background:${statusBg}; color:${statusColor};"
+                          title="${esc(fullLoc)} — tap to toggle">
+                    ${esc(shortLoc)}
+                  </button>
                 </div>
-                <div class="min-w-0">
-                  <div class="font-heading font-bold text-sm leading-tight truncate">${esc(m.name)}</div>
-                  <div class="text-[11px] font-mono-num flex items-center gap-1.5 mt-0.5" style="color:var(--text-muted);">
-                    <span>🔥 ${Number(m.streak) || 0}d</span>
-                    <span>·</span>
-                    <span class="font-bold" style="color:${m.color};">${Number(m.points) || 0} pts</span>
-                  </div>
+                <div class="text-[10px] font-mono-num flex items-center gap-1.5 mt-0.5 leading-tight" style="color:var(--text-muted);">
+                  <span>🔥 ${Number(m.streak) || 0}d</span>
+                  <span>·</span>
+                  <span class="font-bold" style="color:${m.color};">${Number(m.points) || 0} pts</span>
+                  ${m.mood ? `<span class="text-[11px]" title="Current mood">${esc(m.mood)}</span>` : ''}
                 </div>
-              </div>
-              <div class="relative w-10 h-10 shrink-0 flex items-center justify-center" title="Assigned tasks & goals completion">
-                <svg class="w-10 h-10 -rotate-90" viewBox="0 0 40 40">
-                  <circle cx="20" cy="20" r="${radius}" fill="none" stroke="var(--bg-subtle)" stroke-width="4" />
-                  <circle cx="20" cy="20" r="${radius}" fill="none" stroke="${m.color}" stroke-width="4"
-                          stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" stroke-linecap="round" />
-                </svg>
-                <span class="absolute text-[10px] font-mono-num font-bold">${pct}%</span>
               </div>
             </div>
-            <div class="mt-2.5 pt-2 border-t flex items-center justify-between gap-1" style="border-color:var(--border);">
-              <button type="button" onclick="event.stopPropagation(); toggleMemberStatus('${m.id}')"
-                      class="px-2 py-0.5 rounded-full text-[10px] font-bold truncate cursor-pointer border-0"
-                      style="background:${statusBg}; color:${statusColor};" title="Tap to toggle location status">
-                📍 ${esc(m.locationLabel || (m.status === 'college' ? 'Away at College' : 'At Home (Durham)'))}
-              </button>
-              ${m.mood ? `<span class="text-xs" title="Current mood">${esc(m.mood)}</span>` : ''}
+            <div class="relative w-8 h-8 shrink-0 flex items-center justify-center" title="Assigned tasks & goals completion">
+              <svg class="w-8 h-8 -rotate-90" viewBox="0 0 34 34">
+                <circle cx="17" cy="17" r="${radius}" fill="none" stroke="var(--bg-subtle)" stroke-width="3.5" />
+                <circle cx="17" cy="17" r="${radius}" fill="none" stroke="${m.color}" stroke-width="3.5"
+                        stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" stroke-linecap="round" />
+              </svg>
+              <span class="absolute text-[9px] font-mono-num font-bold">${pct}%</span>
             </div>
           </div>`;
       }).join('');
@@ -1033,21 +1197,232 @@
       showToast(`${m.name}: ${m.locationLabel}`, 'info');
     }
 
+    function openEditAvatarModal(memberId) {
+      const m = getMember(memberId);
+      if (!m) return;
+      activeAvatarMemberId = m.id;
+      const gPhotosUrl = `https://photos.google.com/search/${encodeURIComponent(m.name)}`;
+      openModal(`${m.name}'s Profile Photo`, `
+        <div class="space-y-4"
+             ondragover="event.preventDefault(); this.dataset.drag='1';"
+             ondragleave="this.dataset.drag='';"
+             ondrop="handleAvatarDrop(event, '${m.id}')">
+          <div class="flex items-center gap-3.5">
+            ${renderMemberAvatar(m, 'w-16 h-16', 'text-base')}
+            <div class="text-xs leading-relaxed" style="color:var(--text-secondary);">
+              <strong>Fastest way from Google Photos:</strong> Open Google Photos below, right-click (or long-press) a photo → <strong>Copy image</strong>, then come back here and press <strong>Ctrl+V / ⌘V</strong> (or tap Paste).
+            </div>
+          </div>
+
+          <div class="surface-subtle p-3.5 space-y-2.5">
+            <div class="text-xs font-bold">Option 1: Copy &amp; Paste from Google Photos (No Download Needed)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="${esc(gPhotosUrl)}" target="_blank" rel="noopener noreferrer"
+                 class="btn-secondary py-2 px-3 text-xs inline-flex items-center justify-center gap-1.5 no-underline cursor-pointer"
+                 style="color:var(--text-primary);">
+                <span>Open Google Photos</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-70"></i>
+              </a>
+              <button type="button" onclick="pasteAvatarFromClipboard('${m.id}')"
+                      class="btn-primary py-2 px-3 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>Paste Copied Photo</span>
+              </button>
+            </div>
+            <div class="text-[11px] text-center" style="color:var(--text-muted);">
+              Tip: You can also press <strong>Ctrl+V</strong> / <strong>⌘V</strong> anywhere in this popup, or drag &amp; drop an image here.
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold">Option 2: Upload from Device</div>
+            <label class="btn-secondary w-full py-2.5 text-xs cursor-pointer inline-flex items-center justify-center gap-2">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>Choose Photo File from Phone / Computer</span>
+              <input type="file" accept="image/*" onchange="handleAvatarFileChange(event, '${m.id}')" class="hidden" />
+            </label>
+          </div>
+
+          <form onsubmit="submitAvatarUrl(event, '${m.id}')" class="space-y-2 pt-2 border-t" style="border-color:var(--border);">
+            <label class="block text-xs font-bold">Option 3: Paste Direct Image Link</label>
+            <div class="flex items-center gap-2">
+              <input name="avatarUrl" type="url" value="${m.avatar && /^https?:\/\//i.test(m.avatar) ? esc(m.avatar) : ''}"
+                     placeholder="Right-click photo in Google Photos → Copy image address" class="input-field text-xs flex-1" />
+              <button type="submit" class="btn-secondary px-3.5 py-2 text-xs shrink-0 cursor-pointer">Save Link</button>
+            </div>
+          </form>
+
+          ${m.avatar ? `
+            <div class="pt-1 flex justify-end">
+              <button type="button" onclick="removeMemberAvatar('${m.id}')" class="btn-ghost px-3 py-1.5 text-xs text-red-600 cursor-pointer">Remove Photo</button>
+            </div>` : ''}
+        </div>`);
+    }
+
+    let activeAvatarMemberId = null;
+
+    function processAvatarImageFile(file, memberId) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const size = 160;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minDim = Math.min(img.width, img.height);
+            const sx = (img.width - minDim) / 2;
+            const sy = (img.height - minDim) / 2;
+            ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            const m = getMember(memberId);
+            if (!m) return;
+            m.avatar = dataUrl;
+            saveState();
+            closeModal();
+            renderAll();
+            showToast(`Updated ${m.name}'s photo!`, 'success');
+          } catch (err) {
+            showToast('Could not process that image file.', 'error');
+          }
+        };
+        img.onerror = function () {
+          showToast('Could not read that image file.', 'error');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAvatarFileChange(e, memberId) {
+      const file = e && e.target && e.target.files && e.target.files[0];
+      if (file) processAvatarImageFile(file, memberId);
+    }
+
+    function handleAvatarDrop(e, memberId) {
+      e.preventDefault();
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file && file.type && file.type.startsWith('image/')) {
+        processAvatarImageFile(file, memberId);
+      } else {
+        showToast('Drop an image file, or right-click → Copy image and press Ctrl+V / ⌘V.', 'info');
+      }
+    }
+
+    async function pasteAvatarFromClipboard(memberId) {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.read) {
+          showToast('Press Ctrl+V (or ⌘V on Mac) to paste your copied photo.', 'info');
+          return;
+        }
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          const imgType = item.types.find(t => t.startsWith('image/'));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            processAvatarImageFile(blob, memberId);
+            return;
+          }
+        }
+        showToast('No image found on clipboard — right-click a photo in Google Photos and choose "Copy image" first.', 'warning');
+      } catch (err) {
+        showToast('Press Ctrl+V (or ⌘V on Mac) directly to paste your copied photo!', 'info');
+      }
+    }
+
+    window.addEventListener('paste', function (e) {
+      if (!activeAvatarMemberId) return;
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.startsWith('image/')) {
+          const file = items[i].getAsFile();
+          if (file) {
+            e.preventDefault();
+            processAvatarImageFile(file, activeAvatarMemberId);
+            return;
+          }
+        }
+      }
+    });
+
+    function submitAvatarUrl(e, memberId) {
+      e.preventDefault();
+      const url = (e.target.avatarUrl && e.target.avatarUrl.value || '').trim();
+      const m = getMember(memberId);
+      if (!m) return;
+      m.avatar = url;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(url ? `Updated ${m.name}'s photo link!` : `Cleared ${m.name}'s photo.`, 'success');
+    }
+
+    function removeMemberAvatar(memberId) {
+      const m = getMember(memberId);
+      if (!m) return;
+      m.avatar = '';
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`Removed ${m.name}'s photo.`, 'info');
+    }
+
+    const COUNTDOWN_ICONS = [
+      { id: 'sparkles',       label: 'Celebrate' },
+      { id: 'plane',          label: 'Travel' },
+      { id: 'sun',            label: 'Beach' },
+      { id: 'graduation-cap', label: 'Grad' },
+      { id: 'cake',           label: 'Birthday' },
+      { id: 'gift',           label: 'Holiday' },
+      { id: 'tree-pine',      label: 'Seasonal' },
+      { id: 'heart',          label: 'Family' },
+      { id: 'home',           label: 'Home' },
+      { id: 'car',            label: 'Road Trip' },
+      { id: 'mountain',       label: 'Outdoors' },
+      { id: 'music',          label: 'Concert' },
+      { id: 'ticket',         label: 'Show' },
+      { id: 'trophy',         label: 'Sports' },
+      { id: 'flag',           label: 'Golf' },
+      { id: 'star',           label: 'Milestone' }
+    ];
+
+    function renderCountdownIcon(c) {
+      const iconId = c && c.icon && ICON_PATHS[c.icon] ? c.icon : null;
+      if (iconId) {
+        return `
+          <span class="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0"
+                style="background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent);">
+            <i data-lucide="${esc(iconId)}" class="w-4 h-4"></i>
+          </span>`;
+      }
+      if (c && c.emoji) {
+        return `<span class="text-base shrink-0">${esc(c.emoji)}</span>`;
+      }
+      return `
+        <span class="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0"
+              style="background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent);">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </span>`;
+    }
+
     function renderCountdownsStrip() {
       const el = document.getElementById('countdowns-strip');
       if (!el) return;
       if (!state.countdowns.length) {
-        el.innerHTML = '';
         el.className = 'hidden';
+        el.innerHTML = '';
         return;
       }
-      el.className = 'flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1';
+      el.className = 'flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5';
       el.innerHTML = state.countdowns.map(c => {
         const diff = daysUntil(c.date);
         const label = diff === 0 ? 'Today!' : (diff > 0 ? `${diff}d` : `${Math.abs(diff)}d ago`);
         return `
           <div class="surface-card px-3.5 py-2 flex items-center gap-2.5 shrink-0">
-            <span class="text-base">${esc(c.emoji || '🎉')}</span>
+            ${renderCountdownIcon(c)}
             <div>
               <div class="text-xs font-bold leading-tight">${esc(c.title)}</div>
               <div class="text-[11px] font-mono-num" style="color:var(--accent);">${esc(label)} · ${esc(formatShortDate(c.date))}</div>
@@ -1059,17 +1434,42 @@
       }).join('');
     }
 
+    function selectCountdownIcon(btn, iconId) {
+      const form = btn && btn.closest('form');
+      if (!form) return;
+      const hidden = form.querySelector('input[name="icon"]');
+      if (hidden) hidden.value = iconId;
+      form.querySelectorAll('[data-countdown-icon]').forEach(el => {
+        const active = el.getAttribute('data-countdown-icon') === iconId;
+        el.style.borderColor = active ? 'var(--accent)' : 'var(--border)';
+        el.style.borderWidth = active ? '2px' : '1px';
+        el.style.background = active ? 'color-mix(in srgb, var(--accent) 14%, transparent)' : 'var(--bg-subtle)';
+        el.style.color = active ? 'var(--accent)' : 'var(--text-secondary)';
+      });
+    }
+
     function openAddCountdownModal() {
+      const defaultIcon = 'sparkles';
       openModal('Add Family Countdown', `
         <form onsubmit="submitAddCountdown(event)" class="space-y-4">
-          <div class="grid grid-cols-4 gap-3">
-            <div>
-              <label class="block text-xs font-bold mb-1">Icon</label>
-              <input name="emoji" value="🎉" maxlength="4" class="input-field text-center" />
-            </div>
-            <div class="col-span-3">
-              <label class="block text-xs font-bold mb-1">Event Name</label>
-              <input name="title" required placeholder="e.g. Ivy's Graduation, Beach Trip..." class="input-field" />
+          <input type="hidden" name="icon" value="${defaultIcon}" />
+          <div>
+            <label class="block text-xs font-bold mb-1">Event Name</label>
+            <input name="title" required placeholder="e.g. New Year's, Ivy's Graduation, Beach Trip..." class="input-field" autofocus />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Choose an Icon</label>
+            <div class="grid grid-cols-4 gap-2">
+              ${COUNTDOWN_ICONS.map(ic => {
+                const active = ic.id === defaultIcon;
+                return `
+                  <button type="button" data-countdown-icon="${ic.id}" onclick="selectCountdownIcon(this, '${ic.id}')"
+                          class="p-2 rounded-xl flex flex-col items-center justify-center gap-1 cursor-pointer transition"
+                          style="border:${active ? '2px' : '1px'} solid ${active ? 'var(--accent)' : 'var(--border)'}; background:${active ? 'color-mix(in srgb, var(--accent) 14%, transparent)' : 'var(--bg-subtle)'}; color:${active ? 'var(--accent)' : 'var(--text-secondary)'};">
+                    <i data-lucide="${ic.id}" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-semibold leading-none">${ic.label}</span>
+                  </button>`;
+              }).join('')}
             </div>
           </div>
           <div>
@@ -1084,7 +1484,7 @@
       e.preventDefault();
       state.countdowns.push({
         id: uid('cd'),
-        emoji: e.target.emoji.value.trim() || '🎉',
+        icon: (e.target.icon && e.target.icon.value) || 'sparkles',
         title: e.target.title.value.trim(),
         date: e.target.date.value
       });
@@ -1116,16 +1516,16 @@
 
       return `
         ${filterBanner}
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
           <!-- LEFT COLUMN: Schedule, 7-Day Dinner Plan, Groceries -->
-          <div class="lg:col-span-6 space-y-5">
+          <div class="lg:col-span-6 space-y-3.5">
             ${buildScheduleCard()}
             ${buildMealsCard()}
             ${buildGroceriesCard()}
           </div>
 
           <!-- RIGHT COLUMN: Fridge Notes (Top Right), Tasks, Recurring Routines, Sparks -->
-          <div class="lg:col-span-6 space-y-5">
+          <div class="lg:col-span-6 space-y-3.5">
             ${buildFridgeNotesCard()}
             ${buildTasksCard()}
             ${buildRecurringRoutinesCard()}
@@ -1159,7 +1559,7 @@
           const isMasked = !!ev.privacyMasked || ev.source === 'outlook';
           const memberBadges = (ev.memberIds || []).map(id => {
             const m = getMember(id);
-            return m ? `<span class="w-5 h-5 rounded-full text-[9px] font-bold text-white inline-flex items-center justify-center" style="background:${m.color};" title="${esc(m.name)}">${m.initials}</span>` : '';
+            return m ? renderMemberAvatar(m, 'w-5 h-5', 'text-[9px]') : '';
           }).join('');
           return `
             <div class="surface-subtle p-3.5 flex items-start justify-between gap-2.5" style="border-left: 3px solid var(--accent);">
@@ -1386,6 +1786,15 @@
       saveState();
       closeModal();
       syncAllDataSources(true, true);
+    }
+
+    function dismissFlaggedEmail(id) {
+      if (!state.dismissedEmailIds.includes(id)) {
+        state.dismissedEmailIds.push(id);
+      }
+      state.flaggedEmails = state.flaggedEmails.filter(em => em.id !== id);
+      saveState();
+      renderAll();
     }
 
     function promoteEmailToTask(id) {
@@ -1953,19 +2362,45 @@
       const pts = r.points || defaultPointsForFrequency(r.frequency);
       if (!assignedIds.length) {
         openClaimPickerModal(`Who completed "${r.title}"?`, memberId => {
+          r.prevDue = r.nextDue || relativeDate(0);
           r.nextDue = addRecurrenceToDate(r.nextDue, r.frequency);
           r.lastCompletedAt = relativeDate(0);
+          r.lastCompletedBy = [memberId];
           awardPointsToMany([memberId], pts, `Routine done — next due ${formatShortDate(r.nextDue)}`);
           saveState();
           renderAll();
         });
         return;
       }
+      r.prevDue = r.nextDue || relativeDate(0);
       r.nextDue = addRecurrenceToDate(r.nextDue, r.frequency);
       r.lastCompletedAt = relativeDate(0);
+      r.lastCompletedBy = assignedIds.slice();
       awardPointsToMany(assignedIds, pts, `Routine done — next due ${formatShortDate(r.nextDue)}`);
       saveState();
       renderAll();
+    }
+
+    function toggleRoutineFromBoard(routineId) {
+      const r = state.recurringTasks.find(x => x.id === routineId);
+      if (!r) return;
+      const todayIso = relativeDate(0);
+      if (r.lastCompletedAt === todayIso) {
+        const pts = r.points || defaultPointsForFrequency(r.frequency);
+        const undoIds = Array.isArray(r.lastCompletedBy) && r.lastCompletedBy.length ? r.lastCompletedBy : getAssignedIds(r);
+        undoIds.forEach(id => {
+          const m = getMember(id);
+          if (m) m.points = Math.max(0, (Number(m.points) || 0) - pts);
+        });
+        r.nextDue = r.prevDue || todayIso;
+        r.lastCompletedAt = null;
+        r.lastCompletedBy = [];
+        saveState();
+        renderAll();
+        showToast(`Unchecked "${r.title}"`, 'info');
+        return;
+      }
+      completeRoutine(routineId);
     }
 
     function deleteRoutine(routineId) {
@@ -2082,8 +2517,9 @@
        7. FAMILY BOARD VIEW (Includes Claimed Sparks Under Each Person!)
        ========================================================================= */
     function renderFamilyBoardView() {
+      const todayIso = relativeDate(0);
       return `
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
           ${state.members.map(m => {
             const mTasks = state.tasks.filter(t => getAssignedIds(t).includes(m.id));
             const mRoutines = state.recurringTasks.filter(r => getAssignedIds(r).includes(m.id));
@@ -2093,29 +2529,38 @@
             return `
               <div class="surface-card p-4 flex flex-col gap-3.5" style="border-top: 4px solid ${m.color};">
                 <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <div class="font-heading font-bold text-base">${esc(m.name)}</div>
-                    <div class="text-[11px]" style="color:var(--text-muted);">${esc(m.locationLabel)}</div>
+                  <div class="flex items-center gap-2 min-w-0">
+                    ${renderMemberAvatar(m, 'w-8 h-8', 'text-[11px]')}
+                    <div class="min-w-0">
+                      <div class="font-heading font-bold text-base truncate">${esc(m.name)}</div>
+                      <div class="text-[11px] truncate" style="color:var(--text-muted);">${esc(m.locationLabel)}</div>
+                    </div>
                   </div>
-                  <div class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full text-white" style="background:${m.color};">${Number(m.points) || 0} pts</div>
+                  <div class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full text-white shrink-0" style="background:${m.color};">${Number(m.points) || 0} pts</div>
                 </div>
 
                 <div>
                   <div class="text-[11px] font-bold uppercase tracking-wider mb-1.5" style="color:var(--text-muted);">Tasks (${mTasks.length})</div>
                   ${mTasks.length ? `<div class="space-y-1.5">${mTasks.map(t => `
                     <label class="surface-subtle px-2.5 py-1.5 flex items-center gap-2 text-xs cursor-pointer">
-                      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="rounded accent-emerald-600" />
+                      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="rounded accent-emerald-600 cursor-pointer" />
                       <span class="truncate ${t.done ? 'line-through opacity-50' : ''}">${esc(t.title)}</span>
                     </label>`).join('')}</div>` : `<div class="text-[11px] italic" style="color:var(--text-muted);">No assigned tasks</div>`}
                 </div>
 
                 <div>
                   <div class="text-[11px] font-bold uppercase tracking-wider mb-1.5" style="color:var(--text-muted);">Routines (${mRoutines.length})</div>
-                  ${mRoutines.length ? `<div class="space-y-1.5">${mRoutines.map(r => `
-                    <div class="surface-subtle px-2.5 py-1.5 text-xs flex items-center justify-between gap-1">
-                      <span class="truncate font-medium">${esc(r.title)}</span>
-                      <span class="text-[10px] font-mono-num shrink-0" style="color:var(--text-muted);">${esc(formatFrequencyLabel(r.frequency))}</span>
-                    </div>`).join('')}</div>` : `<div class="text-[11px] italic" style="color:var(--text-muted);">No assigned routines</div>`}
+                  ${mRoutines.length ? `<div class="space-y-1.5">${mRoutines.map(r => {
+                    const doneToday = r.lastCompletedAt === todayIso;
+                    return `
+                      <label class="surface-subtle px-2.5 py-1.5 text-xs flex items-center justify-between gap-2 cursor-pointer">
+                        <span class="flex items-center gap-2 min-w-0">
+                          <input type="checkbox" ${doneToday ? 'checked' : ''} onchange="toggleRoutineFromBoard('${r.id}')" class="rounded accent-emerald-600 cursor-pointer shrink-0" />
+                          <span class="truncate font-medium ${doneToday ? 'line-through opacity-50' : ''}">${esc(r.title)}</span>
+                        </span>
+                        <span class="text-[10px] font-mono-num shrink-0" style="color:var(--text-muted);">${esc(formatFrequencyLabel(r.frequency))}</span>
+                      </label>`;
+                  }).join('')}</div>` : `<div class="text-[11px] italic" style="color:var(--text-muted);">No assigned routines</div>`}
                 </div>
 
                 <div>
@@ -2194,7 +2639,7 @@
       }).join('');
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
           <div class="surface-card p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 mb-3.5 flex-wrap">
               <div class="flex items-center gap-2">
@@ -2405,7 +2850,7 @@
         </div>` : '';
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
           <div class="surface-card p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 mb-3.5 flex-wrap">
               <div class="flex items-center gap-2">
@@ -2768,6 +3213,7 @@
     }
 
     function closeModal() {
+      activeAvatarMemberId = null;
       const root = document.getElementById('modal-root');
       if (!root) return;
       root.classList.add('hidden');
@@ -2782,7 +3228,7 @@
           ${state.members.map(m => `
             <button type="button" onclick="handleClaimPick('${m.id}')"
                     class="surface-subtle p-3 flex flex-col items-center gap-1.5 cursor-pointer hover:border-emerald-500 transition">
-              <span class="w-10 h-10 rounded-full text-white font-bold text-xs flex items-center justify-center" style="background:${m.color};">${m.initials}</span>
+              ${renderMemberAvatar(m, 'w-10 h-10', 'text-xs')}
               <span class="text-xs font-bold">${esc(m.name)}</span>
             </button>`).join('')}
         </div>`);
@@ -2797,23 +3243,57 @@
 
     function openSettingsModal(tab = 'sync') {
       const themes = [
-        { id: 'linen', label: 'Warm Linen' },
-        { id: 'midnight', label: 'Midnight' },
-        { id: 'coastal', label: 'Coastal Blue' },
-        { id: 'terracotta', label: 'Terracotta' }
+        { id: 'linen',      label: 'Steam Room',        vibe: 'Stone tiles, warm candlelit glow & eucalyptus mist', swatches: ['#e6efee', '#2f6664', '#6d9996'] },
+        { id: 'terracotta', label: 'Terracotta Villa',  vibe: 'Warm Mediterranean rooftops & sand tones',           swatches: ['#f9efe7', '#b85232', '#d4893b'] },
+        { id: 'coastal',    label: 'Coastal Breeze',    vibe: 'Turquoise ocean waves & airy sea-glass',             swatches: ['#edf4f7', '#0c7792', '#1f9d8b'] },
+        { id: 'golf',       label: 'Fairway Greens',    vibe: 'Morning golf course fairway & clubhouse gold',       swatches: ['#edf3ec', '#1b6b43', '#c59632'] },
+        { id: 'neontech',   label: 'Neon Tech',         vibe: 'Cyberpunk nightscape, electric cyan & magenta',      swatches: ['#070914', '#06b6d4', '#e879f9'] },
+        { id: 'midnight',   label: 'Starlit Mountains', vibe: 'Milky Way night sky & velvet indigo glass',          swatches: ['#0b1120', '#38bdf8', '#c084fc'] }
       ];
+      const activeThemeId = THEME_PHOTO_CONFIG[state.settings.theme] ? state.settings.theme : 'linen';
+      const intensity = state.settings.bgIntensity || 'balanced';
 
       let body = '';
       if (tab === 'appearance') {
         body = `
           <div class="space-y-4">
             <div>
-              <div class="text-xs font-bold mb-2">Dashboard Theme</div>
-              <div class="grid grid-cols-2 gap-2.5">
-                ${themes.map(th => `
+              <div class="text-xs font-bold mb-2">Choose Your Aesthetic Theme</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${themes.map(th => {
+                  const active = activeThemeId === th.id;
+                  const cfg = THEME_PHOTO_CONFIG[th.id];
+                  const isDark = th.id === 'midnight' || th.id === 'neontech';
+                  return `
                   <button type="button" onclick="setTheme('${th.id}')"
-                          class="p-3 rounded-xl text-xs font-bold cursor-pointer border transition ${state.settings.theme === th.id ? 'btn-primary' : 'btn-secondary'}">
-                    ${th.label}
+                          class="rounded-2xl overflow-hidden text-left cursor-pointer border transition flex flex-col"
+                          style="background:${th.swatches[0]}; color:${isDark ? '#f1f5f9' : '#1f2421'}; border-width:${active ? '2px' : '1px'}; border-color:${active ? th.swatches[1] : 'var(--border)'};">
+                    <div class="relative h-16 w-full overflow-hidden" style="background:${th.swatches[0]};">
+                      <img src="${esc(cfg.thumb)}" alt="${esc(th.label)}" loading="lazy"
+                           class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                      <div class="absolute inset-0" style="background:linear-gradient(180deg, transparent 25%, ${th.swatches[0]} 100%);"></div>
+                      <div class="absolute top-2 right-2 flex items-center gap-1 px-1.5 py-1 rounded-full bg-black/30 backdrop-blur-sm">
+                        ${th.swatches.map(c => `<span class="w-2.5 h-2.5 rounded-full border border-white/40" style="background:${c};"></span>`).join('')}
+                      </div>
+                    </div>
+                    <div class="px-3 pb-2.5 pt-1">
+                      <div class="font-heading font-bold text-sm leading-tight">${th.label}</div>
+                      <div class="text-[11px] leading-snug opacity-75 mt-0.5">${th.vibe}</div>
+                    </div>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="surface-subtle p-3.5 flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-xs font-bold">Background Photo Transparency</div>
+                <div class="text-[11px]" style="color:var(--text-muted);">Adjust how prominently the theme photo shows behind cards</div>
+              </div>
+              <div class="flex items-center gap-1">
+                ${['subtle', 'balanced', 'vivid'].map(lvl => `
+                  <button type="button" onclick="setBgIntensity('${lvl}')"
+                          class="px-2.5 py-1 rounded-full text-[11px] font-bold capitalize cursor-pointer ${intensity === lvl ? 'btn-primary' : 'btn-secondary'}">
+                    ${lvl}
                   </button>`).join('')}
               </div>
             </div>
@@ -2826,21 +3306,6 @@
                 ${state.settings.wallMode ? 'Turn Off' : 'Turn On'}
               </button>
             </div>
-          </div>`;
-      } else if (tab === 'profiles') {
-        body = `
-          <div class="space-y-3">
-            ${state.members.map(m => `
-              <form onsubmit="submitUpdateMember(event, '${m.id}')" class="surface-subtle p-3 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold" style="color:${m.color};">${esc(m.name)} (${esc(m.role)})</span>
-                  <button type="submit" class="btn-secondary px-2.5 py-1 text-[11px] cursor-pointer">Save</button>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                  <input name="locationLabel" value="${esc(m.locationLabel || '')}" placeholder="Location" class="input-field text-xs col-span-2" />
-                  <input name="points" type="number" value="${Number(m.points) || 0}" class="input-field text-xs font-mono-num" title="Points" />
-                </div>
-              </form>`).join('')}
           </div>`;
       } else {
         body = `
@@ -2859,6 +3324,15 @@
               <button type="submit" class="btn-primary px-4 py-2 text-xs cursor-pointer">Save &amp; Sync Now</button>
               <button type="button" onclick="exportBackupJson()" class="btn-secondary px-3 py-2 text-xs cursor-pointer">Download Backup</button>
             </div>
+
+            <div class="pt-4 mt-4 border-t space-y-2.5" style="border-color:var(--border);">
+              <div class="text-xs font-bold" style="color:var(--text-primary);">Reset Options</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="openResetConfirmModal('daily')" class="btn-secondary px-3 py-1.5 text-xs cursor-pointer">Reset Daily Checkmarks</button>
+                <button type="button" onclick="openResetConfirmModal('all')" class="px-3 py-1.5 text-xs font-semibold rounded-full border border-red-300 text-red-600 bg-red-50/70 hover:bg-red-100/80 transition cursor-pointer">Reset Entire Board</button>
+              </div>
+              <div class="text-[11px]" style="color:var(--text-muted);">Daily reset clears completed tasks &amp; today's goal checkmarks. Full reset clears all board items while keeping your sync URL, theme &amp; photos.</div>
+            </div>
           </form>`;
       }
 
@@ -2866,13 +3340,19 @@
         <div class="flex items-center gap-1.5 mb-4 pb-2 border-b" style="border-color:var(--border);">
           <button type="button" onclick="openSettingsModal('sync')" class="px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${tab === 'sync' ? 'btn-primary' : 'btn-secondary'}">Sync &amp; AI</button>
           <button type="button" onclick="openSettingsModal('appearance')" class="px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${tab === 'appearance' ? 'btn-primary' : 'btn-secondary'}">Appearance</button>
-          <button type="button" onclick="openSettingsModal('profiles')" class="px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${tab === 'profiles' ? 'btn-primary' : 'btn-secondary'}">Family</button>
         </div>
         ${body}`);
     }
 
     function setTheme(themeId) {
       state.settings.theme = themeId;
+      saveState(false);
+      renderAll();
+      openSettingsModal('appearance');
+    }
+
+    function setBgIntensity(level) {
+      state.settings.bgIntensity = level;
       saveState(false);
       renderAll();
       openSettingsModal('appearance');
@@ -2887,17 +3367,6 @@
       syncAllDataSources(true);
     }
 
-    function submitUpdateMember(e, memberId) {
-      e.preventDefault();
-      const m = getMember(memberId);
-      if (!m) return;
-      m.locationLabel = e.target.locationLabel.value.trim() || m.locationLabel;
-      m.points = Number(e.target.points.value) || 0;
-      saveState();
-      renderAll();
-      showToast(`Updated ${m.name}'s profile!`, 'success');
-    }
-
     function exportBackupJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2907,6 +3376,88 @@
       a.click();
       URL.revokeObjectURL(url);
       showToast('Backup downloaded!', 'success');
+    }
+
+    let fullResetBackupDownloaded = false;
+
+    function downloadBackupForFullReset() {
+      exportBackupJson();
+      fullResetBackupDownloaded = true;
+      const statusEl = document.getElementById('full-reset-backup-status');
+      const resetBtn = document.getElementById('confirm-full-reset-btn');
+      if (statusEl) {
+        statusEl.textContent = '✓ Backup downloaded — full reset is now unlocked.';
+        statusEl.style.color = '#15803d';
+      }
+      if (resetBtn) {
+        resetBtn.disabled = false;
+        resetBtn.classList.remove('opacity-45', 'cursor-not-allowed');
+        resetBtn.classList.add('cursor-pointer');
+      }
+    }
+
+    function openResetConfirmModal(mode) {
+      const isFull = mode === 'all';
+      fullResetBackupDownloaded = false;
+      openModal(isFull ? 'Reset Entire Board?' : 'Reset Daily Checkmarks?', `
+        <div class="space-y-4">
+          <p class="text-xs leading-relaxed" style="color:var(--text-secondary);">
+            ${isFull
+              ? 'This will clear all tasks, routines, goals, sparks, perks, meals, fridge notes, groceries, countdowns, and points back to a clean slate (and sync the clean board to Google Drive). Your <strong>Sync URL, theme, and family photos</strong> will be kept.'
+              : 'This will uncheck today’s personal goals, remove completed one-off tasks, and clear checked grocery items. All routines, points, perks, and settings stay intact.'}
+          </p>
+          ${isFull ? `
+            <div class="surface-subtle p-3.5 space-y-2.5">
+              <div class="text-xs font-bold">Step 1: Required Backup</div>
+              <p id="full-reset-backup-status" class="text-[11px]" style="color:var(--text-muted);">
+                Download a safety backup of your current board first to unlock the full reset button.
+              </p>
+              <button type="button" onclick="downloadBackupForFullReset()" class="btn-primary w-full py-2 text-xs cursor-pointer">
+                Download Backup (.json)
+              </button>
+            </div>` : ''}
+          <div class="flex items-center gap-2 pt-1">
+            <button id="confirm-full-reset-btn" type="button" onclick="executeBoardReset('${mode}')"
+                    ${isFull ? 'disabled' : ''}
+                    class="flex-1 py-2.5 text-xs font-bold rounded-full border-0 text-white transition ${isFull ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'}"
+                    style="background:${isFull ? '#dc2626' : 'var(--accent)'};">
+              ${isFull ? 'Step 2: Yes, Reset Everything' : 'Yes, Reset Today'}
+            </button>
+            <button type="button" onclick="openSettingsModal('sync')" class="btn-secondary px-4 py-2.5 text-xs cursor-pointer">Cancel</button>
+          </div>
+        </div>`);
+    }
+
+    function executeBoardReset(mode) {
+      if (mode === 'all') {
+        if (!fullResetBackupDownloaded) {
+          showToast('Please download a backup first before resetting the entire board.', 'warning');
+          return;
+        }
+        fullResetBackupDownloaded = false;
+        const preservedSettings = { ...state.settings };
+        const preservedWeather = { ...state.liveWeather };
+        const preservedAvatars = {};
+        state.members.forEach(m => { if (m.avatar) preservedAvatars[m.id] = m.avatar; });
+
+        const clean = buildCleanDefaultState();
+        clean.settings = preservedSettings;
+        clean.liveWeather = preservedWeather;
+        clean.members.forEach(m => { if (preservedAvatars[m.id]) m.avatar = preservedAvatars[m.id]; });
+        state = clean;
+        saveState(true);
+        closeModal();
+        renderAll();
+        showToast('Board reset to a clean slate!', 'success');
+      } else {
+        state.tasks = state.tasks.filter(t => !t.done);
+        state.goals.forEach(g => { g.doneToday = false; });
+        state.groceries = state.groceries.filter(g => !g.done);
+        saveState(true);
+        closeModal();
+        renderAll();
+        showToast('Daily checkmarks reset!', 'success');
+      }
     }
 
     /* =========================================================================
@@ -3214,8 +3765,82 @@
       'square': '<rect width="14" height="14" x="5" y="5" rx="2"/>',
       'shuffle': '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>',
       'external-link': '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
-      'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+      'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      'palette': '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/>',
+      'camera': '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+      'graduation-cap': '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+      'cake': '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/>',
+      'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+      'trophy': '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+      'heart': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      'car': '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+      'mountain': '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+      'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      'ticket': '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+      'tree-pine': '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/>',
+      'flag': '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+      'home': '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'
     };
+
+    const THEME_PHOTO_CONFIG = {
+      linen: {
+        url: 'https://images.unsplash.com/photo-1772915022472-ffc1df2d6051?auto=format&fit=crop&w=1920&q=80',
+        thumb: 'https://images.unsplash.com/photo-1772915022472-ffc1df2d6051?auto=format&fit=crop&w=480&q=70',
+        scrim: 'linear-gradient(180deg, rgba(22,34,36,0.28) 0%, rgba(28,42,44,0.18) 50%, rgba(18,28,30,0.40) 100%)',
+        opacities: { subtle: 0.45, balanced: 0.65, vivid: 0.84 },
+        filter: 'saturate(0.96) contrast(1.02)'
+      },
+      terracotta: {
+        url: 'https://images.unsplash.com/photo-1536663815808-535e2280d2c2?auto=format&fit=crop&w=1920&q=80',
+        thumb: 'https://images.unsplash.com/photo-1536663815808-535e2280d2c2?auto=format&fit=crop&w=480&q=70',
+        scrim: 'linear-gradient(180deg, rgba(249,239,231,0.48) 0%, rgba(249,239,231,0.30) 50%, rgba(249,239,231,0.52) 100%)',
+        opacities: { subtle: 0.18, balanced: 0.32, vivid: 0.48 },
+        filter: 'saturate(0.95) sepia(0.08)'
+      },
+      coastal: {
+        url: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1920&q=80',
+        thumb: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=480&q=70',
+        scrim: 'linear-gradient(180deg, rgba(237,244,247,0.36) 0%, rgba(237,244,247,0.20) 50%, rgba(237,244,247,0.42) 100%)',
+        opacities: { subtle: 0.24, balanced: 0.40, vivid: 0.56 },
+        filter: 'saturate(1.05) brightness(1.02)'
+      },
+      golf: {
+        url: 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=1920&q=80',
+        thumb: 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=480&q=70',
+        scrim: 'linear-gradient(180deg, rgba(237,243,236,0.46) 0%, rgba(237,243,236,0.26) 50%, rgba(237,243,236,0.50) 100%)',
+        opacities: { subtle: 0.20, balanced: 0.36, vivid: 0.54 },
+        filter: 'saturate(1.02) contrast(0.98)'
+      },
+      neontech: {
+        url: 'https://images.unsplash.com/photo-1519010470956-6d877008eaa4?auto=format&fit=crop&w=1920&q=80',
+        thumb: 'https://images.unsplash.com/photo-1519010470956-6d877008eaa4?auto=format&fit=crop&w=480&q=70',
+        scrim: 'linear-gradient(180deg, rgba(7,9,20,0.48) 0%, rgba(7,9,20,0.34) 50%, rgba(7,9,20,0.62) 100%)',
+        opacities: { subtle: 0.28, balanced: 0.44, vivid: 0.62 },
+        filter: 'saturate(1.15) contrast(1.04)'
+      },
+      midnight: {
+        url: 'https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1920&q=80',
+        thumb: 'https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=480&q=70',
+        scrim: 'linear-gradient(180deg, rgba(11,17,32,0.44) 0%, rgba(11,17,32,0.30) 50%, rgba(11,17,32,0.58) 100%)',
+        opacities: { subtle: 0.26, balanced: 0.42, vivid: 0.60 },
+        filter: 'saturate(1.05)'
+      }
+    };
+
+    function renderThemeBackdrop(themeId) {
+      const el = document.getElementById('theme-backdrop');
+      if (!el) return;
+      const t = THEME_PHOTO_CONFIG[themeId] ? themeId : 'linen';
+      const cfg = THEME_PHOTO_CONFIG[t];
+      const level = state.settings.bgIntensity || 'balanced';
+      const opacity = (cfg.opacities && cfg.opacities[level]) || 0.34;
+
+      el.innerHTML = `
+        <img src="${esc(cfg.url)}" alt="" class="theme-bg-photo"
+             style="opacity:${opacity}; filter:${cfg.filter};"
+             onerror="this.style.display='none'" />
+        <div class="theme-bg-scrim" style="background:${cfg.scrim};"></div>`;
+    }
 
     function renderLucideIcons() {
       document.querySelectorAll('i[data-lucide]').forEach(el => {
@@ -3241,7 +3866,10 @@
        14. MASTER RENDER & BOOTSTRAP
        ========================================================================= */
     function renderAll() {
-      document.body.setAttribute('data-theme', state.settings.theme || 'linen');
+      const rawTheme = state.settings.theme || 'linen';
+      const themeId = THEME_PHOTO_CONFIG[rawTheme] ? rawTheme : 'linen';
+      document.body.setAttribute('data-theme', themeId);
+      renderThemeBackdrop(themeId);
       document.documentElement.classList.toggle('wall-mode', !!state.settings.wallMode);
       document.body.classList.toggle('wall-mode', !!state.settings.wallMode);
       updateWallModeButton();
@@ -3263,7 +3891,10 @@
 
     function initDashboard() {
       try {
-        document.body.setAttribute('data-theme', state.settings.theme || 'linen');
+        const rawTheme = state.settings.theme || 'linen';
+        const themeId = THEME_PHOTO_CONFIG[rawTheme] ? rawTheme : 'linen';
+        document.body.setAttribute('data-theme', themeId);
+        renderThemeBackdrop(themeId);
         if (!getSavedPassphrase()) {
           showLockScreen();
           return;
